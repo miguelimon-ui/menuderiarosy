@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menuderia Rosy — Donde la familia se sienta a la mesa</title>
+  <meta name="description" content="Menuderia Rosy. Menudo y desayunos con receta de 4 generaciones desde Ameca, Jalisco. Dos sucursales: Ameca y Zapopan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* ========================================
+       MENUDERIA ROSY — Brand System v2.0
+       Premium minimal con alma mexicana
+       ======================================== */
+
+    :root {
+      /* Brand Colors */
+      --rojo-menudo: #8B2500;
+      --naranja-ameca: #D4752E;
+      --crema-tortilla: #F5E6D0;
+      --verde-cilantro: #2D5016;
+      --negro-comal: #1A1A1A;
+      --dorado-caldo: #C8A456;
+      --beige: #FAF6F0;
+      --blanco: #FFFFFF;
+
+      /* Functional */
+      --text-primary: var(--negro-comal);
+      --text-secondary: #6B5E52;
+      --text-light: #9A8D80;
+      --border: rgba(26, 26, 26, 0.08);
+      --shadow-sm: 0 1px 3px rgba(26, 26, 26, 0.06);
+      --shadow-md: 0 4px 20px rgba(26, 26, 26, 0.08);
+      --shadow-lg: 0 12px 40px rgba(26, 26, 26, 0.12);
+
+      /* Typography */
+      --font-logo: 'Dancing Script', cursive;
+      --font-heading: 'Playfair Display', serif;
+      --font-body: 'Inter', sans-serif;
+
+      /* Spacing */
+      --section-pad: clamp(4rem, 10vw, 8rem);
+    }
+
+    /* ========== Reset & Base ========== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: var(--font-body);
+      font-weight: 400;
+      color: var(--text-primary);
+      background: var(--beige);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+    /* ========== Typography ========== */
+    h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 600; line-height: 1.2; }
+    h2 { font-size: clamp(2rem, 4vw, 3rem); }
+    h3 { font-size: clamp(1.25rem, 2.5vw, 1.75rem); }
+
+    .section-label {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--naranja-ameca);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      margin-bottom: 1.5rem;
+    }
+
+    .section-desc {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+      font-weight: 300;
+      max-width: 600px;
+      line-height: 1.8;
+    }
+
+    /* ========== Nav ========== */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 0 2rem;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(250, 246, 240, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      transition: all 0.3s ease;
+    }
+
+    nav.scrolled {
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-logo {
+      font-family: var(--font-logo);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--rojo-menudo);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--text-secondary);
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--rojo-menudo);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--naranja-ameca);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.6rem 1.5rem;
+      background: var(--rojo-menudo);
+      color: var(--crema-tortilla);
+      border-radius: 100px;
+      transition: all 0.3s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--negro-comal);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Mobile menu */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      width: 24px;
+    }
+
+    .nav-toggle span {
+      height: 2px;
+      background: var(--negro-comal);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* ========== Hero ========== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      position: relative;
+      background: linear-gradient(180deg, var(--beige) 0%, var(--crema-tortilla) 100%);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(212, 117, 46, 0.08) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -10%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(139, 37, 0, 0.05) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--naranja-ameca);
+      border: 1px solid rgba(212, 117, 46, 0.3);
+      padding: 0.5rem 1.25rem;
+      border-radius: 100px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-logo {
+      font-family: var(--font-logo);
+      font-size: clamp(4rem, 12vw, 8rem);
+      font-weight: 700;
+      color: var(--rojo-menudo);
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+
+    .hero-sub {
+      font-family: var(--font-heading);
+      font-size: clamp(1rem, 2.5vw, 1.5rem);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--text-secondary);
+      letter-spacing: 0.08em;
+      margin-bottom: 2rem;
+    }
+
+    .hero-tagline {
+      font-family: var(--font-body);
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      font-weight: 300;
+      color: var(--text-light);
+      margin-bottom: 3rem;
+      line-height: 1.8;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 1rem 2rem;
+      border-radius: 100px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+      background: var(--rojo-menudo);
+      color: var(--crema-tortilla);
+    }
+
+    .btn-primary:hover {
+      background: var(--negro-comal);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--rojo-menudo);
+      color: var(--rojo-menudo);
+    }
+
+    /* ========== Divider ========== */
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      padding: 0 2rem;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      height: 1px;
+      width: 60px;
+      background: var(--dorado-caldo);
+      opacity: 0.4;
+    }
+
+    .divider-icon {
+      font-size: 1.25rem;
+      color: var(--dorado-caldo);
+      opacity: 0.6;
+    }
+
+    /* ========== Sections ========== */
+    section {
+      padding: var(--section-pad) 2rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ========== Historia ========== */
+    .historia {
+      background: var(--blanco);
+    }
+
+    .historia-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-top: 3rem;
+    }
+
+    .historia-visual {
+      position: relative;
+    }
+
+    .historia-frame {
+      aspect-ratio: 4/5;
+      background: linear-gradient(135deg, var(--crema-tortilla) 0%, rgba(212, 117, 46, 0.15) 100%);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .historia-frame-text {
+      font-family: var(--font-logo);
+      font-size: 6rem;
+      color: var(--rojo-menudo);
+      opacity: 0.12;
+    }
+
+    .historia-badge {
+      position: absolute;
+      bottom: -16px;
+      right: -16px;
+      background: var(--rojo-menudo);
+      color: var(--crema-tortilla);
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .historia-badge-num {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .historia-badge-text {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 0.25rem;
+    }
+
+    .historia-text h2 {
+      margin-bottom: 1.5rem;
+    }
+
+    .historia-text p {
+      color: var(--text-secondary);
+      font-weight: 300;
+      line-height: 1.9;
+      margin-bottom: 1rem;
+    }
+
+    .timeline {
+      display: flex;
+      gap: 2rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .timeline-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .timeline-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--naranja-ameca);
+      flex-shrink: 0;
+    }
+
+    .timeline-label {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .timeline-label strong {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* ========== Menu ========== */
+    .menu {
+      background: var(--beige);
+    }
+
+    .menu-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .menu-header .section-desc {
+      margin: 0 auto;
+    }
+
+    .menu-categories {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+
+    .menu-tab {
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.6rem 1.25rem;
+      border-radius: 100px;
+      border: 1.5px solid var(--border);
+      color: var(--text-secondary);
+      transition: all 0.2s;
+    }
+
+    .menu-tab:hover,
+    .menu-tab.active {
+      background: var(--rojo-menudo);
+      color: var(--crema-tortilla);
+      border-color: var(--rojo-menudo);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .menu-section {
+      background: var(--blanco);
+      padding: 2rem;
+    }
+
+    .menu-section-title {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--rojo-menudo);
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0.6rem 0;
+    }
+
+    .menu-item-name {
+      font-size: 0.95rem;
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    .menu-item-detail {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      font-weight: 300;
+    }
+
+    .menu-item-price {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--naranja-ameca);
+      white-space: nowrap;
+      margin-left: 1rem;
+    }
+
+    .menu-note {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.85rem;
+      color: var(--text-light);
+      font-weight: 300;
+    }
+
+    /* ========== Ratings ========== */
+    .ratings {
+      background: var(--negro-comal);
+      color: var(--crema-tortilla);
+    }
+
+    .ratings-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      text-align: center;
+    }
+
+    .rating-card {
+      padding: 2.5rem 1.5rem;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .rating-num {
+      font-family: var(--font-heading);
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: var(--dorado-caldo);
+      line-height: 1;
+    }
+
+    .rating-stars {
+      color: var(--dorado-caldo);
+      font-size: 1rem;
+      margin: 0.5rem 0;
+      letter-spacing: 0.15em;
+    }
+
+    .rating-source {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: rgba(245, 230, 208, 0.7);
+      margin-bottom: 0.25rem;
+    }
+
+    .rating-count {
+      font-size: 0.75rem;
+      font-weight: 300;
+      color: rgba(245, 230, 208, 0.4);
+    }
+
+    /* ========== Ubicaciones ========== */
+    .ubicaciones {
+      background: var(--blanco);
+    }
+
+    .ubicaciones-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .ubicaciones-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .ubicacion-card {
+      background: var(--beige);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: all 0.3s;
+    }
+
+    .ubicacion-card:hover {
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-4px);
+    }
+
+    .ubicacion-map {
+      aspect-ratio: 16/9;
+      background: var(--crema-tortilla);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ubicacion-map iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .ubicacion-info {
+      padding: 2rem;
+    }
+
+    .ubicacion-badge {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--naranja-ameca);
+      background: rgba(212, 117, 46, 0.1);
+      padding: 0.35rem 0.75rem;
+      border-radius: 100px;
+      margin-bottom: 0.75rem;
+    }
+
+    .ubicacion-name {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .ubicacion-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      font-weight: 300;
+    }
+
+    .ubicacion-detail-icon {
+      flex-shrink: 0;
+      width: 20px;
+      text-align: center;
+      color: var(--rojo-menudo);
+      font-size: 0.85rem;
+      padding-top: 2px;
+    }
+
+    .ubicacion-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      padding: 0.5rem 1rem;
+      background: rgba(200, 164, 86, 0.1);
+      border-radius: 100px;
+      font-size: 0.8rem;
+      color: var(--dorado-caldo);
+      font-weight: 500;
+    }
+
+    /* ========== CTA ========== */
+    .cta {
+      background: linear-gradient(135deg, var(--rojo-menudo) 0%, #6B1D00 100%);
+      text-align: center;
+      color: var(--crema-tortilla);
+    }
+
+    .cta h2 {
+      color: var(--crema-tortilla);
+      margin-bottom: 1rem;
+    }
+
+    .cta p {
+      font-weight: 300;
+      opacity: 0.8;
+      margin-bottom: 2rem;
+      font-size: 1.05rem;
+    }
+
+    .cta .btn-primary {
+      background: var(--crema-tortilla);
+      color: var(--rojo-menudo);
+    }
+
+    .cta .btn-primary:hover {
+      background: var(--blanco);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    }
+
+    /* ========== Footer ========== */
+    footer {
+      background: var(--negro-comal);
+      color: rgba(245, 230, 208, 0.6);
+      padding: 3rem 2rem;
+    }
+
+    .footer-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .footer-logo {
+      font-family: var(--font-logo);
+      font-size: 1.5rem;
+      color: var(--crema-tortilla);
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .footer-social a {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(245, 230, 208, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      transition: all 0.3s;
+    }
+
+    .footer-social a:hover {
+      background: var(--rojo-menudo);
+      border-color: var(--rojo-menudo);
+      color: var(--crema-tortilla);
+    }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      font-weight: 300;
+      width: 100%;
+      text-align: center;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(245, 230, 208, 0.08);
+    }
+
+    /* ========== Animations ========== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ========== Responsive ========== */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-cta-wrap { display: none; }
+      .nav-toggle { display: flex; }
+
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: rgba(250, 246, 240, 0.98);
+        backdrop-filter: blur(20px);
+        padding: 2rem;
+        gap: 1.5rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .hero { min-height: 90vh; padding: 5rem 1.5rem 3rem; }
+      .hero-logo { font-size: clamp(3.5rem, 15vw, 6rem); }
+
+      .historia-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .historia-visual { order: -1; }
+
+      .menu-grid { grid-template-columns: 1fr; }
+
+      .ratings-grid { grid-template-columns: 1fr; gap: 1rem; }
+
+      .ubicaciones-grid { grid-template-columns: 1fr; }
+
+      .footer-content { justify-content: center; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ NAV ============ -->
+  <nav id="nav">
+    <a href="#" class="nav-logo">Rosy</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#historia">Historia</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#ubicaciones">Ubicaciones</a></li>
+    </ul>
+    <div class="nav-cta-wrap">
+      <a href="#ubicaciones" class="nav-cta">Visitanos</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">Desde 1990 &middot; Ameca, Jalisco</div>
+      <h1 class="hero-logo">Rosy</h1>
+      <p class="hero-sub">Menuderia y Desayunos</p>
+      <p class="hero-tagline">Donde la familia se sienta a la mesa.<br>Receta de cuatro generaciones, servida con orgullo en Ameca y Zapopan.</p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn btn-primary">Ver Menu</a>
+        <a href="#ubicaciones" class="btn btn-secondary">Nuestras Sucursales</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HISTORIA ============ -->
+  <section class="historia" id="historia">
+    <div class="container">
+      <div class="historia-grid">
+        <div class="historia-visual fade-in">
+          <div class="historia-frame">
+            <span class="historia-frame-text">R</span>
+          </div>
+          <div class="historia-badge">
+            <div class="historia-badge-num">4</div>
+            <div class="historia-badge-text">Generaciones</div>
+          </div>
+        </div>
+        <div class="historia-text fade-in">
+          <span class="section-label">Nuestra Historia</span>
+          <h2 class="section-title">Una receta que cruza generaciones</h2>
+          <p>Todo empezo con la bisabuela. La receta paso a dona Rosa, y cuando el abuelo abrio el restaurante, lo llamo "Rosy" &mdash; para darle la contraria. Asi nacio la tradicion.</p>
+          <p>Fueron nuestros padres quienes la hicieron crecer. Ellos consolidaron la matriz en Ameca, la convirtieron en referencia del pueblo y criaron a siete hijos con el aroma del menudo cada manana. Gracias a ellos, hoy cinco de esos siete hermanos tienen su propio negocio de comida &mdash; en San Martin, Cocula, Toluca y Zapopan.</p>
+          <p>Lo que empezo en una cocina familiar hoy alimenta a miles. La receta no cambio; solo llego a mas mesas.</p>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-label"><strong>1990</strong> Ameca abre</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-label"><strong>2016</strong> Zapopan abre</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-label"><strong>2026</strong> El Informador</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MENU ============ -->
+  <section class="menu" id="menu">
+    <div class="container">
+      <div class="menu-header fade-in">
+        <span class="section-label">Lo que servimos</span>
+        <h2 class="section-title">Menu</h2>
+        <p class="section-desc">Desayunos y menudo preparados cada manana con ingredientes frescos y la receta que nos definio.</p>
+      </div>
+
+      <div class="menu-grid fade-in">
+        <!-- Menudo -->
+        <div class="menu-section">
+          <div class="menu-section-title">Menudo</div>
+          <div class="menu-item">
+            <div>
+              <div class="menu-item-name">Menudo Chico</div>
+            </div>
+            <div class="menu-item-price">$120</div>
+          </div>
+          <div class="menu-item">
+            <div>
+              <div class="menu-item-name">Menudo Grande</div>
+            </div>
+            <div class="menu-item-price">$160</div>
+          </div>
+          <div class="menu-item">
+            <div>
+              <div class="menu-item-name">Caldo</div>
+            </div>
+            <div class="menu-item-price">$55</div>
+          </div>
+        </div>
+
+        <!-- Platillos -->
+        <div class="menu-section">
+          <div class="menu-section-title">Platillos</div>
+          <div class="menu-item">
+            <div>
+              <div class="menu-item-name">Carne de res en salsa verde</div>
+              <div class="menu-item-detail">Chico / Grande</div>
+            </div>
+            <div class="menu-item-price">$80 / $110</div>
+          </div>
+          <div class="menu-item">
+            <div>
+              <div class="menu-item-name">Costilla de puerco en salsa roja</div>
+              <div class="menu-item-detail">Chico / Grande</div>
+            </div>
+            <div class="menu-item-price">$80 / $110</div>
+          </div>
+        </div>
+
+        <!-- Chilaquiles -->
+        <div class="menu-section">
+          <div class="menu-section-title">Chilaquiles</div>
+          <div class="menu-item">
+            <div>
+              <div class="menu-item-name">Sencillos</div>
+              <div class="menu-item-detail">Chico / Grande</div>
+            </div>
+            <div class="menu-item-price">$55 / $70</div>
+          </div>
+          <div class="menu-item">
+            <div>
+              <div class="menu-item-name">Con huevo</div>
+            </div>
+            <div class="menu-item-price">+$15</div>
+          </div>
+          <div class="menu-item">
+            <div>
+              <div class="menu-item-name">Con guisado</div>
+            </div>
+            <div class="menu-item-price">+$35</div>
+          </div>
+        </div>
+
+        <!-- Sopes -->
+        <div class="menu-section">
+          <div class="menu-section-title">Sopes</div>
+          <div class="menu-item">
+            <div class="menu-item-name">Sencillo</div>
+            <div class="menu-item-price">$30</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-name">Con guiso</div>
+            <div class="menu-item-price">$60</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-name">Queso y frijoles</div>
+            <div class="menu-item-price">$45</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-name">Queso y mantequilla</div>
+            <div class="menu-item-price">$45</div>
+          </div>
+        </div>
+
+        <!-- Desayunos -->
+        <div class="menu-section">
+          <div class="menu-section-title">Desayunos</div>
+          <div class="menu-item">
+            <div class="menu-item-name">Huevos al gusto (2 pzas)</div>
+            <div class="menu-item-price">$89</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-name">Enfrijoladas</div>
+            <div class="menu-item-price">$69</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-name">Molletes</div>
+            <div class="menu-item-detail">Dulce, Salado o Mixtos</div>
+            <div class="menu-item-price">$69</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-name">Quesadillas</div>
+            <div class="menu-item-price">$69</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-name">Sincronizada</div>
+            <div class="menu-item-price">$69</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-name">Bagel de salmon</div>
+            <div class="menu-item-price">$69</div>
+          </div>
+        </div>
+
+        <!-- Bebidas -->
+        <div class="menu-section">
+          <div class="menu-section-title">Bebidas</div>
+          <div class="menu-item">
+            <div>
+              <div class="menu-item-name">Cafe</div>
+              <div class="menu-item-detail">Refill incluido</div>
+            </div>
+            <div class="menu-item-price">$89</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-name">Te</div>
+            <div class="menu-item-price">$69</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-name">Jugo natural</div>
+            <div class="menu-item-price">$69</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-name">Agua fresca</div>
+            <div class="menu-item-price">$69</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-name">Chocolate / Chocomilk</div>
+            <div class="menu-item-price">$69</div>
+          </div>
+          <div class="menu-item">
+            <div class="menu-item-name">Avena</div>
+            <div class="menu-item-price">$69</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="menu-note">Precios en MXN. Precios de sucursal, no aplican en plataformas de delivery.</p>
+    </div>
+  </section>
+
+  <!-- ============ RATINGS ============ -->
+  <section class="ratings">
+    <div class="container">
+      <div class="ratings-grid fade-in">
+        <div class="rating-card">
+          <div class="rating-num">4.8</div>
+          <div class="rating-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <div class="rating-source">Uber Eats &middot; Zapopan</div>
+          <div class="rating-count">3,000+ resenas</div>
+        </div>
+        <div class="rating-card">
+          <div class="rating-num">4.6</div>
+          <div class="rating-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+          <div class="rating-source">Google &middot; Ameca</div>
+          <div class="rating-count">1,408 resenas &middot; #2 de 368</div>
+        </div>
+        <div class="rating-card">
+          <div class="rating-num">4.6</div>
+          <div class="rating-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+          <div class="rating-source">Google &middot; Zapopan</div>
+          <div class="rating-count">377 resenas</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ UBICACIONES ============ -->
+  <section class="ubicaciones" id="ubicaciones">
+    <div class="container">
+      <div class="ubicaciones-header fade-in">
+        <span class="section-label">Donde encontrarnos</span>
+        <h2 class="section-title">Nuestras Sucursales</h2>
+      </div>
+
+      <div class="ubicaciones-grid fade-in">
+        <!-- Ameca -->
+        <div class="ubicacion-card">
+          <div class="ubicacion-map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3733.2!2d-104.0458!3d20.5458!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x842617c5c4a7f6ab%3A0x8a51c36ad04c4c3!2sMenuderia%20Rosy!5e0!3m2!1ses!2smx!4v1700000000000!5m2!1ses!2smx" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+          <div class="ubicacion-info">
+            <div class="ubicacion-badge">Matriz &middot; Desde 1990</div>
+            <h3 class="ubicacion-name">Ameca, Jalisco</h3>
+            <div class="ubicacion-detail">
+              <span class="ubicacion-detail-icon">&#9906;</span>
+              <span>Calz. Flavio Romero 69-B, 46600 Ameca, Jal.</span>
+            </div>
+            <div class="ubicacion-detail">
+              <span class="ubicacion-detail-icon">&#9742;</span>
+              <span>375 758 8466</span>
+            </div>
+            <div class="ubicacion-detail">
+              <span class="ubicacion-detail-icon">&#9201;</span>
+              <span>Mar-Sab 6:00am-12:30pm<br>Dom 5:30am-2:30pm</span>
+            </div>
+            <div class="ubicacion-rating">&#9733; 4.6 &middot; #2 de 368 restaurantes</div>
+          </div>
+        </div>
+
+        <!-- Zapopan -->
+        <div class="ubicacion-card">
+          <div class="ubicacion-map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3732.5!2d-103.4186!3d20.6847!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8428ae3fba2e8c47%3A0xf49c0e1a93f41e98!2sMenuderia%20Rosy%20Zapopan!5e0!3m2!1ses!2smx!4v1700000000000!5m2!1ses!2smx" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+          <div class="ubicacion-info">
+            <div class="ubicacion-badge">Sucursal &middot; Desde 2016</div>
+            <h3 class="ubicacion-name">Zapopan, Jalisco</h3>
+            <div class="ubicacion-detail">
+              <span class="ubicacion-detail-icon">&#9906;</span>
+              <span>Av. Acueducto 1439, Col. La Casita, 45138 Zapopan, Jal.</span>
+            </div>
+            <div class="ubicacion-detail">
+              <span class="ubicacion-detail-icon">&#9742;</span>
+              <span>33 2264 9676</span>
+            </div>
+            <div class="ubicacion-detail">
+              <span class="ubicacion-detail-icon">&#9201;</span>
+              <span>Mar-Vie 7:30am-2:00pm<br>Sab-Dom 7:30am-1:00pm</span>
+            </div>
+            <div class="ubicacion-rating">&#9733; 4.8 Uber Eats &middot; 3,000+ resenas</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA ============ -->
+  <section class="cta">
+    <div class="container fade-in">
+      <h2>Ven a desayunar</h2>
+      <p>No necesitas reservacion. Solo ven, sientate y deja que la receta hable por si sola.</p>
+      <a href="https://www.uber.com/mx/es/" class="btn btn-primary" target="_blank" rel="noopener">Pedir por Uber Eats</a>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-logo">Rosy</div>
+      <div class="footer-social">
+        <a href="https://facebook.com/menuderiarosy" target="_blank" rel="noopener" aria-label="Facebook Ameca">f</a>
+        <a href="https://facebook.com/menuderiarosyzapopan" target="_blank" rel="noopener" aria-label="Facebook Zapopan">f</a>
+        <a href="https://instagram.com/menuderiarosycocula" target="_blank" rel="noopener" aria-label="Instagram">ig</a>
+      </div>
+      <div class="footer-copy">
+        &copy; 2026 Menuderia Rosy. Todos los derechos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ JS ============ -->
+  <script>
+    // Nav scroll effect
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // Mobile menu toggle
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    navToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    // Close mobile menu on link click
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // Fade-in on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
