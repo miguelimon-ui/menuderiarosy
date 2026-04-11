@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rosy — Brand System</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rojo-menudo: #8B2500;
+    --rojo-chile: #C0392B;
+    --naranja-ameca: #D4752E;
+    --crema-tortilla: #F5E6D0;
+    --blanco: #FFFFFF;
+    --negro-comal: #1A1A1A;
+    --gris-humo: #6B6B6B;
+    --gris-claro: #999;
+    --beige: #FAF6F0;
+    --verde-cilantro: #2D5016;
+    --dorado-caldo: #C8A456;
+    --border: rgba(0,0,0,0.06);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: var(--negro-comal);
+    background: var(--blanco);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== NAV ===== */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px; height: 56px;
+  }
+  .nav-logo {
+    font-family: 'Dancing Script', cursive;
+    font-size: 28px; font-weight: 700; color: var(--rojo-menudo);
+  }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    font-size: 12px; font-weight: 500; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--gris-humo);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--negro-comal); }
+  .nav-badge {
+    font-size: 10px; font-weight: 600; letter-spacing: 1px;
+    background: var(--rojo-menudo); color: white;
+    padding: 4px 10px; border-radius: 20px; text-transform: uppercase;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh; background: var(--negro-comal);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; padding: 80px 40px; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 40%, rgba(139,37,0,0.12) 0%, transparent 60%);
+  }
+  .hero-pre {
+    font-size: 11px; font-weight: 600; letter-spacing: 5px;
+    text-transform: uppercase; color: var(--dorado-caldo);
+    margin-bottom: 50px; position: relative;
+  }
+  .hero .logo-huge {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(80px, 12vw, 140px); font-weight: 700;
+    color: white; line-height: 1; position: relative;
+  }
+  .hero .logo-sub {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(14px, 2vw, 18px); font-weight: 400;
+    letter-spacing: 10px; text-transform: uppercase;
+    color: var(--naranja-ameca); margin-top: 12px; position: relative;
+  }
+  .hero-line {
+    width: 40px; height: 1px; background: rgba(255,255,255,0.15);
+    margin: 40px auto; position: relative;
+  }
+  .hero-tagline {
+    font-family: 'Playfair Display', serif; font-style: italic;
+    font-size: 20px; color: rgba(255,255,255,0.4); position: relative;
+  }
+  .hero-meta {
+    font-size: 11px; font-weight: 300; letter-spacing: 3px;
+    color: rgba(255,255,255,0.2); margin-top: 60px; position: relative;
+  }
+
+  /* ===== SECTIONS ===== */
+  .section { padding: 120px 60px; max-width: 1200px; margin: 0 auto; }
+  .section-wide { padding: 120px 60px; }
+  .section-label {
+    font-size: 11px; font-weight: 600; letter-spacing: 4px;
+    text-transform: uppercase; color: var(--naranja-ameca); margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 52px); font-weight: 700;
+    color: var(--negro-comal); line-height: 1.15; margin-bottom: 24px;
+  }
+  .section-desc {
+    font-size: 17px; font-weight: 300; color: var(--gris-humo);
+    max-width: 560px; line-height: 1.8;
+  }
+
+  /* ===== STORY ===== */
+  .story { background: var(--beige); padding: 120px 60px; }
+  .story-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;
+  }
+  .timeline { margin-top: 40px; }
+  .timeline-item {
+    display: grid; grid-template-columns: 60px 1fr; gap: 20px;
+    margin-bottom: 32px; position: relative;
+  }
+  .timeline-item::before {
+    content: ''; position: absolute; left: 29px; top: 32px; bottom: -32px;
+    width: 1px; background: var(--naranja-ameca); opacity: 0.2;
+  }
+  .timeline-item:last-child::before { display: none; }
+  .timeline-year {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px; font-weight: 600; color: var(--rojo-menudo);
+    background: var(--crema-tortilla); border-radius: 20px;
+    padding: 6px 0; text-align: center; height: 28px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .timeline-text {
+    font-size: 14px; font-weight: 300; color: var(--gris-humo); line-height: 1.7;
+  }
+  .timeline-text strong { color: var(--negro-comal); font-weight: 500; }
+  .story-quote {
+    font-family: 'Playfair Display', serif; font-style: italic;
+    font-size: 28px; color: var(--rojo-menudo); line-height: 1.5;
+    border-left: 3px solid var(--naranja-ameca); padding-left: 28px;
+    margin-bottom: 40px;
+  }
+
+  /* ===== LOGOS ===== */
+  .logo-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px; margin-top: 60px;
+  }
+  .logo-card {
+    border-radius: 20px; padding: 60px 40px; text-align: center;
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; min-height: 280px;
+    border: 1px solid var(--border); position: relative;
+    transition: all 0.3s; cursor: pointer; overflow: hidden;
+  }
+  .logo-card:hover { box-shadow: 0 16px 48px rgba(0,0,0,0.08); transform: translateY(-2px); }
+  .logo-card.bg-dark { background: var(--negro-comal); border-color: transparent; }
+  .logo-card.bg-cream { background: var(--crema-tortilla); border-color: transparent; }
+  .logo-card .lc-label {
+    font-size: 10px; font-weight: 500; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--gris-claro); margin-top: 24px;
+  }
+  .logo-card.bg-dark .lc-label { color: rgba(255,255,255,0.35); }
+  .logo-card .lc-download {
+    position: absolute; bottom: 16px; right: 16px;
+    font-size: 10px; font-weight: 500; letter-spacing: 1px;
+    text-transform: uppercase; color: var(--naranja-ameca);
+    opacity: 0; transition: opacity 0.2s;
+  }
+  .logo-card:hover .lc-download { opacity: 1; }
+
+  /* SVG Logo Renders */
+  .logo-svg-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .logo-svg-wrap .rosy-text {
+    font-family: 'Dancing Script', cursive; font-weight: 700; line-height: 1;
+  }
+  .logo-svg-wrap .sub-text {
+    font-family: 'Playfair Display', serif;
+    letter-spacing: 6px; text-transform: uppercase;
+  }
+
+  /* Icon logo */
+  .logo-icon-box {
+    width: 100px; height: 100px; border-radius: 24px;
+    background: var(--rojo-menudo);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Dancing Script', cursive; font-size: 52px;
+    font-weight: 700; color: white;
+    box-shadow: 0 8px 32px rgba(139,37,0,0.3);
+  }
+
+  /* ===== COLORS ===== */
+  .colors-bg { background: var(--beige); }
+  .color-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    gap: 20px; margin-top: 60px;
+  }
+  .color-card {
+    border-radius: 16px; overflow: hidden; cursor: pointer;
+    transition: all 0.3s; position: relative;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+  }
+  .color-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.1); }
+  .color-block { height: 140px; position: relative; }
+  .color-block .copy-hint {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 600; letter-spacing: 1px;
+    text-transform: uppercase; color: white;
+    background: rgba(0,0,0,0.3); opacity: 0; transition: opacity 0.2s;
+  }
+  .color-card:hover .copy-hint { opacity: 1; }
+  .color-info { padding: 16px; background: white; }
+  .color-name { font-size: 13px; font-weight: 600; color: var(--negro-comal); }
+  .color-hex { font-size: 12px; font-weight: 400; color: var(--gris-humo); margin-top: 2px; font-family: 'SF Mono', 'Fira Code', monospace; }
+  .color-use { font-size: 11px; font-weight: 300; color: var(--gris-claro); margin-top: 6px; line-height: 1.5; }
+  .color-vars {
+    margin-top: 40px; background: var(--negro-comal); border-radius: 16px;
+    padding: 32px; position: relative; overflow: hidden;
+  }
+  .color-vars pre {
+    font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
+    font-size: 13px; line-height: 2; color: rgba(255,255,255,0.7);
+  }
+  .color-vars .cv-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: rgba(255,255,255,0.3);
+    margin-bottom: 16px; display: block;
+  }
+  .cv-key { color: #7EC8E3; }
+  .cv-val { color: var(--naranja-ameca); }
+
+  /* ===== TYPOGRAPHY ===== */
+  .type-rows { margin-top: 60px; }
+  .type-row {
+    display: grid; grid-template-columns: 220px 1fr;
+    gap: 40px; padding: 40px 0; border-bottom: 1px solid var(--border);
+    align-items: baseline;
+  }
+  .type-label {
+    font-size: 10px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--gris-claro);
+  }
+  .type-label span {
+    display: block; margin-top: 4px; font-weight: 300;
+    letter-spacing: 0; text-transform: none; font-size: 12px; color: var(--gris-humo);
+  }
+  .type-scale { margin-top: 60px; }
+  .type-scale-item {
+    display: flex; align-items: baseline; gap: 20px;
+    padding: 16px 0; border-bottom: 1px solid var(--border);
+  }
+  .type-scale-item .ts-size {
+    font-family: 'SF Mono', monospace;
+    font-size: 11px; color: var(--gris-claro); width: 80px; flex-shrink: 0;
+  }
+  .type-scale-item .ts-name {
+    font-size: 11px; font-weight: 500; letter-spacing: 1px;
+    text-transform: uppercase; color: var(--naranja-ameca);
+    width: 100px; flex-shrink: 0;
+  }
+
+  /* ===== VOICE ===== */
+  .voice-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px; margin-top: 60px;
+  }
+  .voice-card {
+    border-radius: 20px; padding: 40px;
+    background: white; border: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+  .voice-card:hover { box-shadow: 0 12px 40px rgba(0,0,0,0.06); }
+  .voice-card .vc-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px; font-weight: 600; margin-bottom: 12px;
+  }
+  .voice-card .vc-desc {
+    font-size: 14px; font-weight: 300; color: var(--gris-humo); line-height: 1.8;
+  }
+  .voice-card .vc-example {
+    margin-top: 20px; padding: 16px; background: var(--beige);
+    border-radius: 12px; font-size: 14px; font-style: italic;
+    color: var(--rojo-menudo); line-height: 1.6;
+    border-left: 3px solid var(--naranja-ameca);
+  }
+
+  /* ===== MOCKUPS / APPLICATIONS ===== */
+  .mock-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 24px; margin-top: 60px;
+  }
+  .mock-card {
+    border-radius: 24px; overflow: hidden;
+    min-height: 520px; display: flex; flex-direction: column;
+  }
+
+  /* Business Card */
+  .mock-biz {
+    background: linear-gradient(145deg, #f8f4ef 0%, #ede6db 100%);
+    flex: 1; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; padding: 50px; gap: 24px;
+  }
+  .biz-front {
+    width: 360px; height: 210px; background: white;
+    border-radius: 12px; box-shadow: 0 16px 48px rgba(0,0,0,0.08);
+    padding: 28px; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .biz-front .bf-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .biz-front .bf-logo { font-family: 'Dancing Script', cursive; font-size: 30px; font-weight: 700; color: var(--rojo-menudo); line-height: 1; }
+  .biz-front .bf-sub { font-family: 'Playfair Display', serif; font-size: 7px; letter-spacing: 3px; text-transform: uppercase; color: var(--gris-humo); margin-top: 2px; }
+  .biz-front .bf-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--naranja-ameca); }
+  .biz-front .bf-bottom { font-size: 9px; font-weight: 300; color: var(--gris-humo); line-height: 1.8; }
+  .biz-front .bf-bottom strong { font-weight: 500; color: var(--negro-comal); font-size: 10px; }
+  .biz-back {
+    width: 360px; height: 210px; background: var(--rojo-menudo);
+    border-radius: 12px; box-shadow: 0 16px 48px rgba(139,37,0,0.2);
+    display: flex; align-items: center; justify-content: center; flex-direction: column;
+  }
+  .biz-back .bb-logo { font-family: 'Dancing Script', cursive; font-size: 44px; font-weight: 700; color: white; }
+  .biz-back .bb-sub { font-size: 10px; letter-spacing: 4px; color: rgba(255,255,255,0.4); margin-top: 4px; }
+
+  /* Phone / Instagram */
+  .mock-social {
+    background: var(--negro-comal); flex: 1;
+    display: flex; align-items: center; justify-content: center; padding: 50px;
+  }
+  .phone {
+    width: 272px; height: 540px; background: #000;
+    border-radius: 40px; padding: 10px;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.5);
+  }
+  .phone-screen {
+    width: 100%; height: 100%; background: white;
+    border-radius: 32px; overflow: hidden; display: flex; flex-direction: column;
+  }
+  .ph-status { height: 44px; background: white; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 8px; }
+  .ph-notch { width: 80px; height: 6px; background: #1a1a1a; border-radius: 3px; }
+  .ph-header {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 16px; border-bottom: 1px solid #f0f0f0;
+  }
+  .ph-avatar {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--rojo-menudo); display: flex; align-items: center; justify-content: center;
+    font-family: 'Dancing Script', cursive; font-size: 16px; color: white; font-weight: 700;
+  }
+  .ph-handle { font-size: 12px; font-weight: 600; }
+  .ph-image {
+    height: 252px;
+    background: linear-gradient(135deg, var(--rojo-menudo), var(--naranja-ameca));
+    display: flex; align-items: center; justify-content: center; flex-direction: column;
+    text-align: center; padding: 20px;
+  }
+  .ph-image .pi-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700; color: white; line-height: 1.3;
+  }
+  .ph-image .pi-sub {
+    font-size: 10px; font-weight: 400; letter-spacing: 3px;
+    text-transform: uppercase; color: rgba(255,255,255,0.6); margin-top: 8px;
+  }
+  .ph-actions { padding: 10px 16px; font-size: 20px; display: flex; gap: 14px; }
+  .ph-caption {
+    padding: 0 16px 16px; font-size: 12px; line-height: 1.6; color: var(--negro-comal);
+  }
+  .ph-caption strong { font-weight: 600; }
+
+  /* Menu */
+  .mock-menu-wrap {
+    background: var(--crema-tortilla); flex: 1;
+    display: flex; align-items: center; justify-content: center; padding: 50px;
+  }
+  .menu-card {
+    width: 340px; background: white; border-radius: 16px;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.06); padding: 36px 28px;
+  }
+  .mc-head { text-align: center; padding-bottom: 20px; border-bottom: 1px solid #eee; margin-bottom: 24px; }
+  .mc-head .mc-logo { font-family: 'Dancing Script', cursive; font-size: 32px; font-weight: 700; color: var(--rojo-menudo); }
+  .mc-head .mc-sub { font-size: 8px; letter-spacing: 4px; text-transform: uppercase; color: var(--gris-humo); margin-top: 2px; }
+  .mc-section { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 600; margin: 20px 0 12px; }
+  .mc-item { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+  .mc-item .mi-name { font-size: 13px; font-weight: 400; }
+  .mc-item .mi-dots { flex: 1; border-bottom: 1px dotted #ddd; margin: 0 8px; position: relative; top: -4px; }
+  .mc-item .mi-price { font-size: 13px; font-weight: 500; color: var(--naranja-ameca); }
+
+  /* Website */
+  .mock-web-wrap {
+    background: #f0f0f0; flex: 1;
+    display: flex; align-items: center; justify-content: center; padding: 50px;
+  }
+  .browser {
+    width: 100%; max-width: 480px; background: white;
+    border-radius: 12px; box-shadow: 0 16px 48px rgba(0,0,0,0.08); overflow: hidden;
+  }
+  .br-bar {
+    height: 36px; background: #f8f8f8; border-bottom: 1px solid #eee;
+    display: flex; align-items: center; padding: 0 14px; gap: 6px;
+  }
+  .br-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .br-dot:nth-child(1) { background: #FF5F57; }
+  .br-dot:nth-child(2) { background: #FFBD2E; }
+  .br-dot:nth-child(3) { background: #28C840; }
+  .br-url {
+    margin-left: 12px; font-size: 11px; color: var(--gris-humo);
+    background: #eee; padding: 3px 10px; border-radius: 4px;
+  }
+  .br-hero {
+    background: var(--negro-comal); padding: 44px 24px; text-align: center;
+  }
+  .br-hero .bh-logo { font-family: 'Dancing Script', cursive; font-size: 44px; font-weight: 700; color: white; }
+  .br-hero .bh-tag { font-family: 'Playfair Display', serif; font-style: italic; font-size: 13px; color: rgba(255,255,255,0.4); margin-top: 6px; }
+  .br-hero .bh-cta {
+    display: inline-block; margin-top: 20px; padding: 10px 28px;
+    background: var(--naranja-ameca); color: white; border-radius: 24px;
+    font-size: 11px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
+  }
+  .br-nav {
+    display: flex; justify-content: center; gap: 20px; padding: 12px;
+    border-bottom: 1px solid #eee;
+  }
+  .br-nav span { font-size: 10px; font-weight: 500; color: var(--gris-humo); text-transform: uppercase; letter-spacing: 1px; }
+  .br-content { padding: 24px; }
+  .br-locs-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 600; text-align: center; margin-bottom: 16px;
+  }
+  .br-locs { display: flex; gap: 12px; }
+  .br-loc {
+    flex: 1; background: var(--beige); border-radius: 10px; padding: 16px;
+  }
+  .br-loc .bl-name { font-size: 12px; font-weight: 600; margin-bottom: 6px; }
+  .br-loc .bl-addr { font-size: 10px; font-weight: 300; color: var(--gris-humo); line-height: 1.6; }
+
+  /* ===== DO/DONT ===== */
+  .dd-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 24px; margin-top: 60px;
+  }
+  .dd-card { padding: 36px; border-radius: 20px; }
+  .dd-card.do { background: #f0faf0; border: 1px solid #c8e6c8; }
+  .dd-card.dont { background: #fff5f5; border: 1px solid #ffcdd2; }
+  .dd-card .dd-title {
+    font-size: 12px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; margin-bottom: 20px;
+  }
+  .dd-card.do .dd-title { color: var(--verde-cilantro); }
+  .dd-card.dont .dd-title { color: var(--rojo-chile); }
+  .dd-card ul { list-style: none; padding: 0; }
+  .dd-card ul li {
+    font-size: 14px; font-weight: 300; padding: 8px 0 8px 24px;
+    position: relative; line-height: 1.6;
+  }
+  .dd-card.do ul li::before { content: '\2713'; position: absolute; left: 0; color: var(--verde-cilantro); font-weight: 600; }
+  .dd-card.dont ul li::before { content: '\2717'; position: absolute; left: 0; color: var(--rojo-chile); font-weight: 600; }
+
+  /* ===== PHOTO STYLE ===== */
+  .photo-section { background: var(--negro-comal); padding: 120px 60px; }
+  .photo-section .section-label { color: var(--dorado-caldo); }
+  .photo-section .section-title { color: white; }
+  .photo-section .section-desc { color: rgba(255,255,255,0.45); margin: 0 auto; text-align: center; }
+  .photo-section .section-label, .photo-section .section-title { text-align: center; }
+  .photo-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 4px; margin-top: 60px; max-width: 1200px; margin-left: auto; margin-right: auto;
+  }
+  .photo-card {
+    aspect-ratio: 1; border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; padding: 24px; text-align: center;
+  }
+  .photo-card:nth-child(1) { background: linear-gradient(135deg, #8B2500, #C0392B); }
+  .photo-card:nth-child(2) { background: linear-gradient(135deg, #D4752E, #C8A456); }
+  .photo-card:nth-child(3) { background: linear-gradient(135deg, #2D5016, #4A7A28); }
+  .photo-card:nth-child(4) { background: linear-gradient(135deg, #1A1A1A, #444); }
+  .photo-card .pc-icon { font-size: 36px; margin-bottom: 14px; opacity: 0.7; }
+  .photo-card .pc-label { font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.85); }
+  .photo-card .pc-desc { font-size: 10px; font-weight: 300; color: rgba(255,255,255,0.4); margin-top: 6px; line-height: 1.5; }
+
+  /* ===== PRESS ===== */
+  .press-section { background: var(--beige); }
+  .press-card {
+    max-width: 800px; margin: 40px auto 0;
+    background: white; border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.04);
+    padding: 48px; display: grid; grid-template-columns: 1fr; gap: 24px;
+  }
+  .press-card .pc-source {
+    font-size: 11px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--gris-claro);
+  }
+  .press-card .pc-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px; font-weight: 700; line-height: 1.3;
+  }
+  .press-card .pc-excerpt {
+    font-size: 15px; font-weight: 300; color: var(--gris-humo); line-height: 1.8;
+  }
+  .press-card .pc-date { font-size: 12px; font-weight: 400; color: var(--gris-claro); }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    background: var(--negro-comal); padding: 80px 60px; text-align: center;
+  }
+  .footer .f-logo { font-family: 'Dancing Script', cursive; font-size: 48px; font-weight: 700; color: white; }
+  .footer .f-text { font-size: 13px; font-weight: 300; color: rgba(255,255,255,0.25); margin-top: 20px; line-height: 1.8; }
+  .footer .f-domain { font-size: 16px; font-weight: 400; color: var(--naranja-ameca); margin-top: 28px; letter-spacing: 2px; }
+
+  /* ===== TOAST ===== */
+  .toast {
+    position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%) translateY(100px);
+    background: var(--negro-comal); color: white; padding: 12px 24px;
+    border-radius: 12px; font-size: 13px; font-weight: 500;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2); z-index: 200;
+    transition: transform 0.3s cubic-bezier(0.19, 1, 0.22, 1);
+    pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .section, .section-wide { padding: 80px 24px; }
+    .story { padding: 80px 24px; }
+    .story-inner { grid-template-columns: 1fr; gap: 40px; }
+    .logo-grid { grid-template-columns: 1fr; }
+    .color-grid { grid-template-columns: repeat(2, 1fr); }
+    .mock-grid { grid-template-columns: 1fr; }
+    .voice-grid { grid-template-columns: 1fr; }
+    .dd-grid { grid-template-columns: 1fr; }
+    .photo-grid { grid-template-columns: repeat(2, 1fr); }
+    .type-row { grid-template-columns: 1fr; gap: 12px; }
+    .br-locs { flex-direction: column; }
+    .biz-front, .biz-back { width: 100%; max-width: 340px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <span class="nav-logo">Rosy</span>
+  <div class="nav-links">
+    <a href="#story">Historia</a>
+    <a href="#logos">Logos</a>
+    <a href="#colors">Colores</a>
+    <a href="#typography">Tipografia</a>
+    <a href="#voice">Voz</a>
+    <a href="#applications">Aplicaciones</a>
+    <a href="#press">Prensa</a>
+  </div>
+  <span class="nav-badge">Brand v2.0</span>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-pre">Brand System 2026</div>
+  <div class="logo-huge">Rosy</div>
+  <div class="logo-sub">Menuderia y Desayunos</div>
+  <div class="hero-line"></div>
+  <div class="hero-tagline">Donde la familia se sienta a la mesa</div>
+  <div class="hero-meta">Ameca &bull; Zapopan &bull; Jalisco, Mexico &mdash; Cuatro generaciones de sazon</div>
+</section>
+
+<!-- STORY -->
+<section class="story" id="story">
+  <div class="story-inner">
+    <div>
+      <div class="section-label">01 &mdash; Nuestra Historia</div>
+      <div class="story-quote">
+        "El negocio lo ha sido todo. Nunca pensamos que iba a pasar de generaciones a generaciones. Es una bendicion para ustedes."
+      </div>
+      <div style="font-size:15px; font-weight:300; color:var(--gris-humo); line-height:1.9;">
+        Todo empezo cuando al <strong style="color:var(--negro-comal);font-weight:500;">abuelo Alejandro</strong> le ofrecieron un local en Ameca. El siempre quiso ayudar a la familia, asi que decidio poner un negocio de menudo. La <strong style="color:var(--negro-comal);font-weight:500;">abuela Rosa</strong> &mdash; vergonzosa e insegura en ese entonces &mdash; no estaba muy convencida. La <strong style="color:var(--negro-comal);font-weight:500;">bisabuela Cata</strong> vino y le enseno la receta. Los primeros dias vendian uno o dos platos. Pero las amistades del abuelo en el rancho empezaron a llegar, a probar, y la gente no dejo de venir.
+        <br><br>
+        Anos despues, cuando operaron al abuelo del ojo, su hija lo cubrio en el negocio. Ella y su esposo tenian otra vision: meter desayunos, ampliar la carta. Al abuelo le gusto, y le ofrecio el negocio. <strong style="color:var(--negro-comal);font-weight:500;">Los desayunos completos nacieron de la crisis de las vacas locas</strong> &mdash; cuando el miedo al menudo bajo las ventas, la familia diversifico. De esa crisis salio lo que hoy define a Menuderia Rosy.
+        <br><br>
+        La mama de Miguel dice que ella ni la cocina le gustaba. Nunca imagino dedicarse a esto. Pero el negocio le dio todo: estudio para sus hijos, independencia, seguridad. <strong style="color:var(--negro-comal);font-weight:500;">Hoy opera desde 1990 como la matriz en Ameca</strong>, con una segunda sucursal en Zapopan. Cuatro generaciones despues, la receta de la bisabuela Cata sigue en la mesa.
+      </div>
+    </div>
+    <div>
+      <div class="section-label" style="margin-top:8px;">Linea de Tiempo</div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-year">Gen 1</div>
+          <div class="timeline-text"><strong>Bisabuela Cata</strong> crea la receta original de menudo. Ella no puso negocio, pero la receta que paso definiria a toda la familia.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">Gen 2</div>
+          <div class="timeline-text">El <strong>abuelo Alejandro</strong> toma un local y decide poner el menudo. Le pone <strong>"Rosy"</strong> para darle la contraria a su esposa <strong>Rosa</strong>. La bisabuela Cata viene y le ensena la receta a Rosa. Al principio venden 1-2 platos, pero las amistades del abuelo empiezan a llegar.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">Gen 3</div>
+          <div class="timeline-text">La <strong>mama de Miguel</strong> cubre a su papa cuando lo operan del ojo. Ve que el negocio necesita otra vision. Mete desayunos, amplia la carta. El abuelo le ofrece el negocio. <strong>La crisis de las vacas locas</strong> obliga a diversificar: nacen los desayunos completos. La matriz en Ameca se consolida desde ~1990.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">~00s</div>
+          <div class="timeline-text">5 de 7 hermanos de la familia se dedican al ramo. Sucursales en <strong>San Martin, Cocula y Toluca</strong>. Cada uno adapta la tradicion a su region.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">~2016</div>
+          <div class="timeline-text"><strong>Miguel y Maura Iselda</strong> viajan a Guadalajara a estudiar. Abren la sucursal de <strong>Zapopan</strong> en Av. Acueducto. Miguel hacia la propaganda con el poco dinero que habia.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2019</div>
+          <div class="timeline-text">Miguel se muda a <strong>Estados Unidos</strong>. Maura Iselda (nutriologa de formacion) se queda al frente de Zapopan al 100%.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">Gen 4</div>
+          <div class="timeline-text"><strong>2026:</strong> Dos sucursales, 4.8 estrellas, 3,000+ reviews, articulo en El Informador. La receta de la bisabuela Cata sigue en la mesa. <em>"Nunca pensamos que iba a pasar de generaciones a generaciones."</em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGOS -->
+<section class="section" id="logos">
+  <div class="section-label">02 &mdash; Sistema de Logo</div>
+  <div class="section-title">Tres versiones.<br>Un solo caracter.</div>
+  <div class="section-desc">
+    El nombre Rosy en cursiva conserva la calidez y cercania del original. Limpio, sin adornos innecesarios. La marca respira.
+  </div>
+  <div class="logo-grid">
+    <div class="logo-card" onclick="copyText('Logo principal copiado')">
+      <div class="logo-svg-wrap">
+        <span class="rosy-text" style="font-size:60px; color:var(--rojo-menudo);">Rosy</span>
+        <span class="sub-text" style="font-size:11px; color:var(--negro-comal);">Menuderia y Desayunos</span>
+      </div>
+      <div class="lc-label">Principal &mdash; Fondo Claro</div>
+      <div class="lc-download">Click to copy</div>
+    </div>
+    <div class="logo-card bg-dark" onclick="copyText('Logo invertido copiado')">
+      <div class="logo-svg-wrap">
+        <span class="rosy-text" style="font-size:60px; color:white;">Rosy</span>
+        <span class="sub-text" style="font-size:11px; color:var(--naranja-ameca);">Menuderia y Desayunos</span>
+      </div>
+      <div class="lc-label">Invertido &mdash; Fondo Oscuro</div>
+      <div class="lc-download" style="color:rgba(255,255,255,0.5);">Click to copy</div>
+    </div>
+    <div class="logo-card bg-cream" onclick="copyText('Icono copiado')">
+      <div class="logo-icon-box">R</div>
+      <div class="lc-label">Icono &mdash; Redes / App / POS</div>
+      <div class="lc-download">Click to copy</div>
+    </div>
+  </div>
+</section>
+
+<!-- COLORS -->
+<section class="section-wide colors-bg" id="colors">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-label">03 &mdash; Paleta de Color</div>
+    <div class="section-title">Los colores del desayuno.</div>
+    <div class="section-desc">
+      Cada color viene de la mesa: el rojo del menudo, el naranja del chile de arbol, la crema de la tortilla, el verde del cilantro, el negro del comal.
+    </div>
+    <div class="color-grid">
+      <div class="color-card" onclick="copyColor('#8B2500')">
+        <div class="color-block" style="background:#8B2500;"><div class="copy-hint">Click to copy</div></div>
+        <div class="color-info">
+          <div class="color-name">Rojo Menudo</div>
+          <div class="color-hex">#8B2500</div>
+          <div class="color-use">Principal. Logo, CTAs, acentos fuertes.</div>
+        </div>
+      </div>
+      <div class="color-card" onclick="copyColor('#D4752E')">
+        <div class="color-block" style="background:#D4752E;"><div class="copy-hint">Click to copy</div></div>
+        <div class="color-info">
+          <div class="color-name">Naranja Ameca</div>
+          <div class="color-hex">#D4752E</div>
+          <div class="color-use">Secundario. Precios, subtitulos, enlaces.</div>
+        </div>
+      </div>
+      <div class="color-card" onclick="copyColor('#F5E6D0')">
+        <div class="color-block" style="background:#F5E6D0;"><div class="copy-hint">Click to copy</div></div>
+        <div class="color-info">
+          <div class="color-name">Crema Tortilla</div>
+          <div class="color-hex">#F5E6D0</div>
+          <div class="color-use">Fondos calidos, secciones alternas.</div>
+        </div>
+      </div>
+      <div class="color-card" onclick="copyColor('#2D5016')">
+        <div class="color-block" style="background:#2D5016;"><div class="copy-hint">Click to copy</div></div>
+        <div class="color-info">
+          <div class="color-name">Verde Cilantro</div>
+          <div class="color-hex">#2D5016</div>
+          <div class="color-use">Terciario. Badges, confirmaciones.</div>
+        </div>
+      </div>
+      <div class="color-card" onclick="copyColor('#1A1A1A')">
+        <div class="color-block" style="background:#1A1A1A;"><div class="copy-hint">Click to copy</div></div>
+        <div class="color-info">
+          <div class="color-name">Negro Comal</div>
+          <div class="color-hex">#1A1A1A</div>
+          <div class="color-use">Texto, fondos hero, premium.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="color-vars">
+      <span class="cv-label">CSS Variables &mdash; Copy & Paste</span>
+      <pre><span class="cv-key">--rojo-menudo:</span> <span class="cv-val">#8B2500;</span>
+<span class="cv-key">--naranja-ameca:</span> <span class="cv-val">#D4752E;</span>
+<span class="cv-key">--crema-tortilla:</span> <span class="cv-val">#F5E6D0;</span>
+<span class="cv-key">--verde-cilantro:</span> <span class="cv-val">#2D5016;</span>
+<span class="cv-key">--negro-comal:</span> <span class="cv-val">#1A1A1A;</span>
+<span class="cv-key">--dorado-caldo:</span> <span class="cv-val">#C8A456;</span>
+<span class="cv-key">--beige-suave:</span> <span class="cv-val">#FAF6F0;</span>
+<span class="cv-key">--blanco:</span> <span class="cv-val">#FFFFFF;</span></pre>
+    </div>
+  </div>
+</section>
+
+<!-- TYPOGRAPHY -->
+<section class="section" id="typography">
+  <div class="section-label">04 &mdash; Tipografia</div>
+  <div class="section-title">Tres voces. Una conversacion.</div>
+  <div class="section-desc">Script para la calidez. Serif para la elegancia. Sans-serif para la claridad.</div>
+
+  <div class="type-rows">
+    <div class="type-row">
+      <div class="type-label">Display / Logo<span>Dancing Script 700</span></div>
+      <div style="font-family:'Dancing Script',cursive;font-size:52px;font-weight:700;color:var(--rojo-menudo);">Rosy</div>
+    </div>
+    <div class="type-row">
+      <div class="type-label">Titulos<span>Playfair Display 700</span></div>
+      <div style="font-family:'Playfair Display',serif;font-size:38px;font-weight:700;">El mejor menudo de Jalisco</div>
+    </div>
+    <div class="type-row">
+      <div class="type-label">Subtitulos<span>Playfair Display 400 Italic</span></div>
+      <div style="font-family:'Playfair Display',serif;font-size:24px;font-weight:400;font-style:italic;color:var(--gris-humo);">Donde la familia se sienta a la mesa</div>
+    </div>
+    <div class="type-row">
+      <div class="type-label">Cuerpo<span>Inter 300 / 400</span></div>
+      <div style="font-family:'Inter',sans-serif;font-size:16px;font-weight:300;line-height:1.8;color:var(--gris-humo);">Calz. Flavio Romero 69-B, Ameca, Jalisco &mdash; Abierto Mar-Sab 6:00am a 12:30pm</div>
+    </div>
+    <div class="type-row">
+      <div class="type-label">Labels / UI<span>Inter 500-600, uppercase</span></div>
+      <div style="font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--naranja-ameca);">Ver el Menu Completo</div>
+    </div>
+  </div>
+
+  <div class="type-scale">
+    <div style="font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gris-claro);margin-bottom:16px;">Escala Tipografica</div>
+    <div class="type-scale-item">
+      <span class="ts-size">52px</span><span class="ts-name">Hero</span>
+      <span style="font-family:'Dancing Script',cursive;font-size:52px;font-weight:700;color:var(--rojo-menudo);">Rosy</span>
+    </div>
+    <div class="type-scale-item">
+      <span class="ts-size">38px</span><span class="ts-name">H1</span>
+      <span style="font-family:'Playfair Display',serif;font-size:38px;font-weight:700;">Nuestro Menudo</span>
+    </div>
+    <div class="type-scale-item">
+      <span class="ts-size">24px</span><span class="ts-name">H2</span>
+      <span style="font-family:'Playfair Display',serif;font-size:24px;font-weight:600;">Desayunos y Antojitos</span>
+    </div>
+    <div class="type-scale-item">
+      <span class="ts-size">16px</span><span class="ts-name">Body</span>
+      <span style="font-family:'Inter',sans-serif;font-size:16px;font-weight:300;color:var(--gris-humo);">El sabor de casa en cada plato</span>
+    </div>
+    <div class="type-scale-item">
+      <span class="ts-size">13px</span><span class="ts-name">Small</span>
+      <span style="font-family:'Inter',sans-serif;font-size:13px;font-weight:400;color:var(--gris-humo);">Av. Acueducto 1439, Zapopan</span>
+    </div>
+    <div class="type-scale-item">
+      <span class="ts-size">11px</span><span class="ts-name">Label</span>
+      <span style="font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--naranja-ameca);">Ordenar Ahora</span>
+    </div>
+  </div>
+</section>
+
+<!-- VOICE -->
+<section class="section-wide" id="voice" style="background:var(--beige);">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-label">05 &mdash; Voz y Tono</div>
+    <div class="section-title">Como habla Rosy.</div>
+    <div class="section-desc">Directa, calida, orgullosa. Como si la familia te invitara personalmente a desayunar.</div>
+
+    <div class="voice-grid">
+      <div class="voice-card">
+        <div class="vc-title">Calida</div>
+        <div class="vc-desc">Como abrir la puerta de la casa. Cercana, nunca fria ni corporativa. El cliente es parte de la familia.</div>
+        <div class="vc-example">"Ven a desayunar con nosotros. El menudo ya esta listo."</div>
+      </div>
+      <div class="voice-card">
+        <div class="vc-title">Orgullosa</div>
+        <div class="vc-desc">Cuatro generaciones no se logran por accidente. Una receta que sobrevivio crisis, mudanzas y cambios de mano. El sabor habla solo.</div>
+        <div class="vc-example">"La misma receta que la bisabuela Cata le enseno a dona Rosa. Cuatro generaciones despues, sigue en la mesa."</div>
+      </div>
+      <div class="voice-card">
+        <div class="vc-title">Directa</div>
+        <div class="vc-desc">Sin rodeos. La comida es honesta, la comunicacion tambien. Dice lo que es y lo dice bien.</div>
+        <div class="vc-example">"Menudo rojo. Menudo blanco. Chilaquiles. Y el mejor cafe de puchero."</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTOGRAPHY -->
+<section class="photo-section">
+  <div class="section-label">06 &mdash; Estilo Fotografico</div>
+  <div class="section-title">La comida es la estrella.</div>
+  <div class="section-desc" style="max-width:500px;">Luz natural, angulos cenital y 45 grados, fondos limpios. Sin filtros pesados. El plato habla por si solo.</div>
+  <div class="photo-grid">
+    <div class="photo-card">
+      <div class="pc-icon">&#x1F372;</div>
+      <div class="pc-label">El Menudo</div>
+      <div class="pc-desc">Cenital, plato completo, oregano visible</div>
+    </div>
+    <div class="photo-card">
+      <div class="pc-icon">&#x1F95A;</div>
+      <div class="pc-label">Desayunos</div>
+      <div class="pc-desc">45 grados, mesa puesta, cafe al lado</div>
+    </div>
+    <div class="photo-card">
+      <div class="pc-icon">&#x1F33F;</div>
+      <div class="pc-label">Ingredientes</div>
+      <div class="pc-desc">Close-up, chiles, cilantro, limones</div>
+    </div>
+    <div class="photo-card">
+      <div class="pc-icon">&#x1F46A;</div>
+      <div class="pc-label">La Familia</div>
+      <div class="pc-desc">Candid, gente real, sin poses</div>
+    </div>
+  </div>
+</section>
+
+<!-- APPLICATIONS -->
+<section class="section" id="applications">
+  <div class="section-label">07 &mdash; Aplicaciones</div>
+  <div class="section-title">Asi se ve en el mundo real.</div>
+  <div class="section-desc">Cada punto de contacto refuerza la identidad: limpio, calido, premium pero accesible.</div>
+
+  <div class="mock-grid">
+    <div class="mock-card">
+      <div class="mock-biz">
+        <div class="biz-front">
+          <div class="bf-top">
+            <div>
+              <div class="bf-logo">Rosy</div>
+              <div class="bf-sub">Menuderia y Desayunos</div>
+            </div>
+            <div class="bf-dot"></div>
+          </div>
+          <div class="bf-bottom">
+            <strong>Ameca, Jalisco</strong><br>
+            Calz. Flavio Romero 69-B &bull; 375 758 8466<br><br>
+            <strong>Zapopan, Jalisco</strong><br>
+            Av. Acueducto 1439 &bull; 33 2264 9676<br><br>
+            menuderiarosy.com
+          </div>
+        </div>
+        <div class="biz-back">
+          <span class="bb-logo">Rosy</span>
+          <span class="bb-sub">AMECA &bull; ZAPOPAN</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="mock-card">
+      <div class="mock-social">
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="ph-status"><div class="ph-notch"></div></div>
+            <div class="ph-header">
+              <div class="ph-avatar">R</div>
+              <span class="ph-handle">@menuderiarosy</span>
+            </div>
+            <div class="ph-image">
+              <div class="pi-title">El mejor menudo<br>de todo Jalisco</div>
+              <div class="pi-sub">Ameca &bull; Zapopan</div>
+            </div>
+            <div class="ph-actions">
+              <span>&#9825;</span><span>&#128172;</span><span>&#10148;</span>
+            </div>
+            <div class="ph-caption">
+              <strong>menuderiarosy</strong> Cuatro generaciones de sazon. El menudo que desperto a Ameca desde los tiempos de la bisabuela. Ven a desayunar.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mock-card">
+      <div class="mock-menu-wrap">
+        <div class="menu-card">
+          <div class="mc-head">
+            <div class="mc-logo">Rosy</div>
+            <div class="mc-sub">Menuderia y Desayunos</div>
+          </div>
+          <div class="mc-section">Menudo</div>
+          <div class="mc-item"><span class="mi-name">Menudo Chico</span><span class="mi-dots"></span><span class="mi-price">$210</span></div>
+          <div class="mc-item"><span class="mi-name">Menudo Grande</span><span class="mi-dots"></span><span class="mi-price">$250</span></div>
+          <div class="mc-item"><span class="mi-name">Caldo</span><span class="mi-dots"></span><span class="mi-price">$75</span></div>
+          <div class="mc-section">Chilaquiles</div>
+          <div class="mc-item"><span class="mi-name">Sencillos</span><span class="mi-dots"></span><span class="mi-price">$120</span></div>
+          <div class="mc-item"><span class="mi-name">Con Huevo</span><span class="mi-dots"></span><span class="mi-price">$145</span></div>
+          <div class="mc-item"><span class="mi-name">Con Guisado</span><span class="mi-dots"></span><span class="mi-price">$180</span></div>
+          <div class="mc-section">Clasicos</div>
+          <div class="mc-item"><span class="mi-name">Quesadilla Sencilla</span><span class="mi-dots"></span><span class="mi-price">$65</span></div>
+          <div class="mc-item"><span class="mi-name">Sope con Guisado</span><span class="mi-dots"></span><span class="mi-price">$90</span></div>
+          <div class="mc-item"><span class="mi-name">Sincronizada</span><span class="mi-dots"></span><span class="mi-price">$80</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mock-card">
+      <div class="mock-web-wrap">
+        <div class="browser">
+          <div class="br-bar">
+            <div class="br-dot"></div><div class="br-dot"></div><div class="br-dot"></div>
+            <span class="br-url">menuderiarosy.com</span>
+          </div>
+          <div class="br-hero">
+            <div class="bh-logo">Rosy</div>
+            <div class="bh-tag">Menuderia y Desayunos &mdash; Ameca, Jal.</div>
+            <div class="bh-cta">Ver el Menu</div>
+          </div>
+          <div class="br-nav">
+            <span>Inicio</span><span>Menu</span><span>Sucursales</span><span>Nosotros</span>
+          </div>
+          <div class="br-content">
+            <div class="br-locs-title">Nuestras Sucursales</div>
+            <div class="br-locs">
+              <div class="br-loc">
+                <div class="bl-name">Ameca (Matriz)</div>
+                <div class="bl-addr">Calz. Flavio Romero 69-B<br>Mar-Sab 6am-12:30pm<br>Dom 5:30am-2:30pm</div>
+              </div>
+              <div class="br-loc">
+                <div class="bl-name">Zapopan</div>
+                <div class="bl-addr">Av. Acueducto 1439<br>Mar-Vie 7:30am-2pm<br>Sab-Dom 7:30am-1pm</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DO / DONT -->
+<section class="section">
+  <div class="section-label">08 &mdash; Uso de Marca</div>
+  <div class="section-title">Lo que si. Lo que no.</div>
+  <div class="dd-grid">
+    <div class="dd-card do">
+      <div class="dd-title">&#10003; Hacer</div>
+      <ul>
+        <li>Usar el logo con espacio generoso alrededor</li>
+        <li>Mantener la paleta de colores definida</li>
+        <li>Usar fotos reales de la comida, nunca stock</li>
+        <li>Escribir en tono familiar y directo</li>
+        <li>Referenciar Ameca como la matriz (desde 1990)</li>
+        <li>Usar el icono "R" para perfiles y app del POS</li>
+        <li>Siempre incluir ambas sucursales en materiales</li>
+      </ul>
+    </div>
+    <div class="dd-card dont">
+      <div class="dd-title">&#10007; Evitar</div>
+      <ul>
+        <li>Deformar o estirar el logo</li>
+        <li>Usar colores neon o fuera de la paleta</li>
+        <li>Fotos con filtros pesados o sobre-saturados</li>
+        <li>Lenguaje corporativo, frio o distante</li>
+        <li>Sombreros, cactus o cliches mexicanos</li>
+        <li>Poner el logo sobre fondos con mucho ruido visual</li>
+        <li>Usar tipografias diferentes a las tres definidas</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PRESS -->
+<section class="section-wide press-section" id="press">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-label">09 &mdash; Prensa</div>
+    <div class="section-title">En los medios.</div>
+    <div class="press-card">
+      <div class="pc-source">El Informador &mdash; Panorama</div>
+      <div class="pc-headline">Tradicion que une generaciones</div>
+      <div class="pc-excerpt">
+        Menuderia Rosy es un negocio que guarda la historia de una familia que se conecta con el sazon de la cocina de la abuela. La receta ha alimentado a cuatro generaciones y hoy opera en dos sucursales en Jalisco.
+      </div>
+      <div class="pc-date">30 de marzo de 2026</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<section class="footer">
+  <div class="f-logo">Rosy</div>
+  <div class="f-text">
+    Menuderia y Desayunos<br>
+    Ameca (Matriz) &bull; Zapopan &bull; Jalisco, Mexico<br><br>
+    Brand System v2.0 &mdash; Abril 2026<br>
+    Preparado para Miguel Limon
+  </div>
+  <div class="f-domain">menuderiarosy.com</div>
+</section>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+function copyColor(hex) {
+  navigator.clipboard.writeText(hex).then(() => showToast('Copiado: ' + hex));
+}
+function copyText(msg) {
+  showToast(msg);
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+// Smooth scroll for nav
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+// Nav background on scroll
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('.nav');
+  nav.style.borderBottomColor = window.scrollY > 50 ? 'rgba(0,0,0,0.08)' : 'rgba(0,0,0,0.03)';
+});
+</script>
+
+</body>
+</html>
