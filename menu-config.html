@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Rosy — Menu</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#FAF6F0;color:#1A1A1A;-webkit-font-smoothing:antialiased;padding-bottom:80px}
+
+/* HEADER */
+.hdr{background:#1A1A1A;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+.hdr .logo{font-family:'Dancing Script',cursive;font-size:26px;color:#fff}
+.hdr .loc{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#D4752E;background:rgba(212,117,46,.12);padding:5px 12px;border-radius:16px;border:1px solid rgba(212,117,46,.25);cursor:pointer}
+
+/* STOCK BAR */
+.stk{background:#fff;border-bottom:1px solid rgba(0,0,0,.06);padding:10px 16px;overflow-x:auto;display:flex;gap:8px;position:sticky;top:58px;z-index:40;-webkit-overflow-scrolling:touch}
+.stk-item{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:10px;border:1px solid rgba(0,0,0,.08);background:#FAF6F0;cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all .2s;-webkit-tap-highlight-color:transparent}
+.stk-item.out{background:#fff5f5;border-color:#ffcdd2}
+.stk-dot{width:8px;height:8px;border-radius:50%;background:#2D5016;flex-shrink:0}
+.stk-item.out .stk-dot{background:#C0392B}
+.stk-name{font-size:11px;font-weight:500}
+.stk-item.out .stk-name{color:#C0392B;text-decoration:line-through}
+.stk-label{font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#999;flex-shrink:0;padding:6px 0}
+
+/* TABS */
+.tabs{padding:16px 16px 0;display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tab{padding:10px 18px;border-radius:12px;border:1px solid rgba(0,0,0,.08);background:#fff;font-size:13px;font-weight:500;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:all .2s}
+.tab.on{background:#8B2500;color:#fff;border-color:#8B2500}
+
+/* GRID */
+.grid{padding:16px;display:flex;flex-direction:column;gap:12px}
+.card{background:#fff;border-radius:16px;padding:18px;border:1px solid rgba(0,0,0,.06);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:box-shadow .2s;position:relative}
+.card:active{box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.card.off{opacity:.4;pointer-events:none}
+.card.off::after{content:'AGOTADO';position:absolute;top:14px;right:14px;font-size:9px;font-weight:700;letter-spacing:1.5px;background:#C0392B;color:#fff;padding:3px 8px;border-radius:6px}
+.card .tag{display:inline-block;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:6px;margin-bottom:8px}
+.tag.pop{background:rgba(200,164,86,.15);color:#C8A456}
+.card .nm{font-family:'Playfair Display',serif;font-size:17px;font-weight:600;margin-bottom:3px}
+.card .ds{font-size:12px;font-weight:300;color:#6B6B6B;line-height:1.4;margin-bottom:10px}
+.card .pr{font-size:16px;font-weight:600;color:#D4752E}
+.card .pr .fr{font-size:11px;font-weight:400;color:#999}
+
+/* MODAL */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;align-items:flex-end;justify-content:center}
+.overlay.show{display:flex}
+.modal{background:#fff;border-radius:24px 24px 0 0;width:100%;max-width:500px;max-height:85vh;overflow-y:auto;padding:0;-webkit-overflow-scrolling:touch}
+.m-handle{width:40px;height:4px;background:#ddd;border-radius:2px;margin:12px auto}
+.m-head{padding:0 24px 16px}
+.m-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:700}
+.m-sub{font-size:13px;font-weight:300;color:#6B6B6B;margin-top:2px}
+.m-body{padding:0 24px 24px}
+.cfg-sec{margin-bottom:20px}
+.cfg-label{font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#999;margin-bottom:10px}
+.cfg-opt{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:12px;border:1px solid rgba(0,0,0,.08);margin-bottom:8px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:all .15s}
+.cfg-opt.sel{border-color:#8B2500;background:rgba(139,37,0,.06)}
+.cfg-opt.dis{opacity:.3;pointer-events:none}
+.cfg-opt.dis::after{content:'Agotado';font-size:10px;font-weight:600;color:#C0392B}
+.cfg-opt .on{font-size:14px;font-weight:500}
+.cfg-opt .op{font-size:14px;font-weight:500;color:#D4752E}
+.cfg-opt .inc{font-size:11px;color:#2D5016;font-weight:500}
+
+/* QTY */
+.qty-row{display:flex;align-items:center;justify-content:center;gap:24px;margin:20px 0 16px;padding-top:16px;border-top:1px solid rgba(0,0,0,.06)}
+.qty-btn{width:44px;height:44px;border-radius:50%;border:1px solid rgba(0,0,0,.1);background:#fff;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+.qty-btn:active{background:#FAF6F0}
+.qty-n{font-size:24px;font-weight:600;min-width:40px;text-align:center}
+.add-btn{width:100%;padding:16px;border:none;border-radius:14px;background:#8B2500;color:#fff;font-family:'Inter',sans-serif;font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:space-between;-webkit-tap-highlight-color:transparent}
+.add-btn:active{background:#6B1D00}
+
+/* CART BAR */
+.cart-bar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid rgba(0,0,0,.08);padding:12px 20px;display:none;align-items:center;justify-content:space-between;z-index:60;box-shadow:0 -4px 20px rgba(0,0,0,.06)}
+.cart-bar.show{display:flex}
+.cb-info{display:flex;align-items:center;gap:10px}
+.cb-count{width:28px;height:28px;border-radius:50%;background:#8B2500;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.cb-total{font-family:'Playfair Display',serif;font-size:20px;font-weight:700}
+.cb-btn{padding:12px 24px;border:none;border-radius:12px;background:#2D5016;color:#fff;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cb-btn:active{background:#1E3A0E}
+
+/* CART DETAIL */
+.cart-detail{display:none;padding:16px}
+.cart-detail.show{display:block}
+.ci{display:flex;justify-content:space-between;align-items:start;padding:12px 0;border-bottom:1px solid rgba(0,0,0,.06)}
+.ci-q{font-size:13px;font-weight:700;color:#8B2500;margin-right:6px}
+.ci-n{font-size:14px;font-weight:500}
+.ci-m{font-size:11px;font-weight:300;color:#6B6B6B;margin-top:2px}
+.ci-p{font-size:14px;font-weight:600;color:#D4752E;white-space:nowrap}
+.ci-x{font-size:10px;color:#C0392B;cursor:pointer;font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-top:4px;-webkit-tap-highlight-color:transparent}
+
+/* TOAST */
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(80px);background:#1A1A1A;color:#fff;padding:10px 20px;border-radius:12px;font-size:13px;font-weight:500;box-shadow:0 8px 24px rgba(0,0,0,.2);z-index:200;transition:transform .3s cubic-bezier(.19,1,.22,1);white-space:nowrap;pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <span class="logo">Rosy</span>
+  <span class="loc" id="loc" onclick="toggleLoc()">Zapopan</span>
+</header>
+
+<div class="stk" id="stk"></div>
+<div class="tabs" id="tabs"></div>
+<div class="grid" id="grid"></div>
+
+<!-- Cart detail (togglable) -->
+<div class="cart-detail" id="cartDetail"></div>
+
+<!-- Bottom cart bar -->
+<div class="cart-bar" id="cartBar">
+  <div class="cb-info" onclick="toggleCartDetail()">
+    <div class="cb-count" id="cbCount">0</div>
+    <div class="cb-total" id="cbTotal">$0</div>
+  </div>
+  <button class="cb-btn" onclick="sendOrder()">Enviar a Cocina</button>
+</div>
+
+<!-- Config modal (bottom sheet) -->
+<div class="overlay" id="ov" onclick="closeM(event)">
+  <div class="modal" id="modal">
+    <div class="m-handle"></div>
+    <div class="m-head">
+      <div class="m-title" id="mTitle"></div>
+      <div class="m-sub" id="mSub"></div>
+    </div>
+    <div class="m-body" id="mBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const MENU={
+  cats:[
+    {id:'menudo',name:'Menudo',ico:'🍲'},
+    {id:'platillos',name:'Platillos',ico:'🥩'},
+    {id:'chilaquiles',name:'Chilaquiles',ico:'🌶️'},
+    {id:'antojitos',name:'Antojitos',ico:'🫔'},
+    {id:'huevos',name:'Huevos',ico:'🥚'},
+    {id:'bebidas',name:'Bebidas',ico:'☕'}
+  ],
+  items:[
+    {id:'menudo',cat:'menudo',name:'Menudo',pop:true,desc:'Pedazo, libro, callo, ranilla y pata. Receta de 4 generaciones.',req:['menudo'],cfg:{size:{label:'Tamaño',opts:[{id:'ch',name:'Chico',p:120},{id:'gr',name:'Grande',p:160}]}},bp:120},
+    {id:'caldo',cat:'menudo',name:'Caldo',desc:'Solo el caldito, sin carne.',req:['menudo'],cfg:{},bp:55},
+    {id:'carne_v',cat:'platillos',name:'Carne de Res en Salsa Verde',desc:'Guiso de carne bañado en salsa verde con queso del dia.',req:['carne'],cfg:{size:{label:'Porcion',opts:[{id:'m',name:'1/2 Orden',p:80},{id:'c',name:'Completa',p:110}]}},bp:80},
+    {id:'costilla',cat:'platillos',name:'Costilla de Puerco en Salsa Roja',desc:'Costilla casera en salsa roja, se hace a diario.',req:['costilla'],cfg:{size:{label:'Porcion',opts:[{id:'m',name:'1/2 Orden',p:80},{id:'c',name:'Completa',p:110}]}},bp:80},
+    {id:'chilaq',cat:'chilaquiles',name:'Chilaquiles',pop:true,desc:'Crujientes en salsa. Configura como quieras.',req:['totopos'],cfg:{salsa:{label:'Salsa',opts:[{id:'r',name:'Rojos',p:0},{id:'v',name:'Verdes',p:0}]},size:{label:'Porcion',opts:[{id:'s',name:'Sencillos (1/2)',p:55},{id:'c',name:'Completos',p:70}]},extras:{label:'Extras (opcional)',multi:true,opts:[{id:'h',name:'Con Huevo',p:15,req:['huevo']},{id:'g',name:'Con Guisado',p:35,req:['guisado']}]}},bp:55},
+    {id:'sope',cat:'antojitos',name:'Sope',desc:'Hecho a mano, el antojito clasico.',req:['masa'],cfg:{tipo:{label:'Tipo',opts:[{id:'s',name:'Sencillo',p:30},{id:'g',name:'Con Guiso',p:60,req:['guisado']},{id:'qf',name:'Queso y Frijoles',p:45},{id:'qm',name:'Queso y Mantequilla',p:45},{id:'q',name:'Queso',p:40}]}},bp:30},
+    {id:'quesa',cat:'antojitos',name:'Quesadilla',desc:'Tortilla de harina con tu relleno favorito.',req:['t_harina'],cfg:{tipo:{label:'Relleno',opts:[{id:'s',name:'Sencilla (Queso)',p:69},{id:'f',name:'Frijoles',p:69},{id:'j',name:'Jamon',p:69}]}},bp:69},
+    {id:'sinc',cat:'antojitos',name:'Sincronizada',desc:'Tortilla de harina rellena de queso y jamon.',req:['t_harina'],cfg:{},bp:69},
+    {id:'enfrij',cat:'antojitos',name:'Enfrijolada',desc:'Tortilla bañada en frijoles con abundante queso.',req:['tortilla'],cfg:{tipo:{label:'Tipo',opts:[{id:'s',name:'Sencilla',p:69},{id:'g',name:'Con Guisos',p:69,req:['guisado']}]}},bp:69},
+    {id:'huevos',cat:'huevos',name:'Huevos al Gusto (2 pzas)',desc:'Estrellados, revueltos, a la mexicana, rancheros, jamon, tocino, chorizo.',req:['huevo'],cfg:{estilo:{label:'Estilo',opts:[{id:'e',name:'Estrellados',p:0},{id:'r',name:'Revueltos',p:0},{id:'mx',name:'A la Mexicana',p:0},{id:'ra',name:'Rancheros',p:0},{id:'j',name:'Con Jamon',p:0},{id:'t',name:'Con Tocino',p:0},{id:'ch',name:'Con Chorizo',p:0}]}},bp:89},
+    {id:'m_dulce',cat:'huevos',name:'Mollete Dulce (2 pzas)',desc:'Pan de mesa, madre y aguacate.',req:['pan'],cfg:{},bp:69},
+    {id:'m_salado',cat:'huevos',name:'Mollete Salado (2 pzas)',desc:'Bagel de salami con queso crema.',req:['pan'],cfg:{},bp:69},
+    {id:'m_mixto',cat:'huevos',name:'Molletes Mixtos (2 pzas)',desc:'Un dulce y un salado.',req:['pan'],cfg:{},bp:69},
+    {id:'bagel',cat:'huevos',name:'Bagel de Salmon',desc:'Bagel con salmon y queso crema.',req:['pan','salmon'],cfg:{},bp:69},
+    {id:'cafe',cat:'bebidas',name:'Cafe Refill',pop:true,desc:'Cafe de puchero, refill ilimitado.',req:['cafe'],cfg:{},bp:89},
+    {id:'te',cat:'bebidas',name:'Te',desc:'Variedad de tes calientes.',req:[],cfg:{},bp:69},
+    {id:'refresco',cat:'bebidas',name:'Refresco / Coca-Cola',desc:'',req:[],cfg:{},bp:69},
+    {id:'jugo',cat:'bebidas',name:'Jugo del Valle',desc:'',req:[],cfg:{},bp:69},
+    {id:'agua',cat:'bebidas',name:'Agua Fresca',desc:'Sabor del dia.',req:['agua'],cfg:{},bp:69},
+    {id:'avena',cat:'bebidas',name:'Avena',desc:'Martes a Sabado.',req:['avena'],cfg:{},bp:69},
+    {id:'choco',cat:'bebidas',name:'Chocolate',desc:'',req:[],cfg:{},bp:69},
+    {id:'chocomilk',cat:'bebidas',name:'Chocomilk',desc:'',req:[],cfg:{},bp:69}
+  ]
+};
+
+const STK=[
+  {id:'menudo',name:'Menudo',on:true},
+  {id:'carne',name:'Carne',on:true},
+  {id:'costilla',name:'Costilla',on:true},
+  {id:'totopos',name:'Totopos',on:true},
+  {id:'huevo',name:'Huevo',on:true},
+  {id:'guisado',name:'Guisado',on:true},
+  {id:'masa',name:'Masa',on:true},
+  {id:'t_harina',name:'T.Harina',on:true},
+  {id:'tortilla',name:'Tortilla',on:true},
+  {id:'pan',name:'Pan',on:true},
+  {id:'salmon',name:'Salmon',on:true},
+  {id:'cafe',name:'Cafe',on:true},
+  {id:'agua',name:'Agua Fr.',on:true},
+  {id:'avena',name:'Avena',on:true}
+];
+
+let stock={};STK.forEach(s=>stock[s.id]=s.on);
+let cart=[];
+let activeCat='menudo';
+let loc='zapopan';
+let showCart=false;
+
+function avail(item){return item.req.every(r=>stock[r])}
+function optAvail(opt){return!opt.req||opt.req.every(r=>stock[r])}
+
+function renderStk(){
+  let h='<span class="stk-label">Inventario</span>';
+  STK.forEach(s=>{
+    h+=`<div class="stk-item ${stock[s.id]?'':'out'}" onclick="togStk('${s.id}')"><div class="stk-dot"></div><span class="stk-name">${s.name}</span></div>`;
+  });
+  document.getElementById('stk').innerHTML=h;
+}
+
+function renderTabs(){
+  document.getElementById('tabs').innerHTML=MENU.cats.map(c=>`<div class="tab ${c.id===activeCat?'on':''}" onclick="setCat('${c.id}')">${c.ico} ${c.name}</div>`).join('');
+}
+
+function renderGrid(){
+  const items=MENU.items.filter(i=>i.cat===activeCat);
+  document.getElementById('grid').innerHTML=items.map(i=>{
+    const ok=avail(i);
+    const hasCfg=Object.keys(i.cfg).length>0;
+    return`<div class="card ${ok?'':'off'}" ${ok?`onclick="openCfg('${i.id}')"`:''}>${i.pop?'<span class="tag pop">Popular</span>':''}<div class="nm">${i.name}</div>${i.desc?`<div class="ds">${i.desc}</div>`:''}<div class="pr">${hasCfg?'<span class="fr">desde </span>':''}$${i.bp}</div></div>`;
+  }).join('');
+}
+
+function openCfg(id){
+  const item=MENU.items.find(i=>i.id===id);
+  if(!item)return;
+  document.getElementById('mTitle').textContent=item.name;
+  document.getElementById('mSub').textContent=item.desc;
+  const keys=Object.keys(item.cfg);
+  let h='';
+  if(keys.length===0){
+    h+=qtyAdd(item);
+  }else{
+    keys.forEach(k=>{
+      const sec=item.cfg[k];
+      const multi=sec.multi||false;
+      h+=`<div class="cfg-sec"><div class="cfg-label">${sec.label}</div>`;
+      sec.opts.forEach(o=>{
+        const ok=optAvail(o);
+        h+=`<div class="cfg-opt ${ok?'':'dis'}" data-k="${k}" data-oid="${o.id}" data-multi="${multi}" data-p="${o.p}" ${ok?`onclick="selOpt(this,'${k}',${multi})"`:''}>
+          <span class="on">${o.name}</span>
+          ${o.p>0?`<span class="op">+$${o.p}</span>`:'<span class="inc">Incluido</span>'}
+        </div>`;
+      });
+      h+=`</div>`;
+    });
+    h+=qtyAdd(item);
+  }
+  document.getElementById('mBody').innerHTML=h;
+  document.getElementById('ov').classList.add('show');
+  // auto-select first non-multi
+  keys.forEach(k=>{
+    if(!item.cfg[k].multi){
+      const first=document.querySelector(`.cfg-opt[data-k="${k}"]:not(.dis)`);
+      if(first)first.click();
+    }
+  });
+}
+
+function qtyAdd(item){
+  return`<div class="qty-row"><button class="qty-btn" onclick="chgQty(-1)">−</button><span class="qty-n" id="qn">1</span><button class="qty-btn" onclick="chgQty(1)">+</button></div><button class="add-btn" id="addBtn" data-iid="${item.id}" onclick="addCart()"><span>Agregar</span><span id="addP">$${item.bp}</span></button>`;
+}
+
+function selOpt(el,k,multi){
+  if(multi){el.classList.toggle('sel');}
+  else{document.querySelectorAll(`.cfg-opt[data-k="${k}"]`).forEach(o=>o.classList.remove('sel'));el.classList.add('sel');}
+  recalc();
+}
+
+function recalc(){
+  const iid=document.getElementById('addBtn')?.dataset.iid;
+  if(!iid)return;
+  const item=MENU.items.find(i=>i.id===iid);
+  let p=0;let hasBase=false;
+  const seld=document.querySelectorAll('.cfg-opt.sel');
+  const keys=Object.keys(item.cfg);
+  if(keys.length===0){p=item.bp;}
+  else{
+    seld.forEach(o=>{
+      const k=o.dataset.k;const sec=item.cfg[k];
+      if(sec&&!sec.multi){p=parseInt(o.dataset.p);hasBase=true;}
+      else{p+=parseInt(o.dataset.p);}
+    });
+    if(!hasBase)p+=item.bp;
+  }
+  const q=parseInt(document.getElementById('qn')?.textContent||'1');
+  document.getElementById('addP').textContent=`$${p*q}`;
+}
+
+function chgQty(d){
+  const el=document.getElementById('qn');
+  let v=parseInt(el.textContent)+d;
+  if(v<1)v=1;if(v>20)v=20;
+  el.textContent=v;recalc();
+}
+
+function addCart(){
+  const iid=document.getElementById('addBtn').dataset.iid;
+  const item=MENU.items.find(i=>i.id===iid);
+  const qty=parseInt(document.getElementById('qn').textContent);
+  const seld=document.querySelectorAll('.cfg-opt.sel');
+  let p=0;let mods=[];const keys=Object.keys(item.cfg);
+  if(keys.length===0){p=item.bp;}
+  else{
+    let hasBase=false;
+    seld.forEach(o=>{
+      const k=o.dataset.k;const sec=item.cfg[k];
+      mods.push(o.querySelector('.on').textContent);
+      if(sec&&!sec.multi){p=parseInt(o.dataset.p);hasBase=true;}
+      else{p+=parseInt(o.dataset.p);}
+    });
+    if(!hasBase)p+=item.bp;
+  }
+  cart.push({id:Date.now(),name:item.name,mods,p,qty});
+  closeModal();renderCartBar();
+  toast(`${qty}x ${item.name} agregado`);
+}
+
+function closeM(e){if(e.target===document.getElementById('ov'))closeModal();}
+function closeModal(){document.getElementById('ov').classList.remove('show');}
+
+function renderCartBar(){
+  const bar=document.getElementById('cartBar');
+  if(cart.length===0){bar.classList.remove('show');showCart=false;document.getElementById('cartDetail').classList.remove('show');return;}
+  bar.classList.add('show');
+  const total=cart.reduce((s,c)=>s+c.p*c.qty,0);
+  const count=cart.reduce((s,c)=>s+c.qty,0);
+  document.getElementById('cbCount').textContent=count;
+  document.getElementById('cbTotal').textContent=`$${total}`;
+  renderCartDetail();
+}
+
+function renderCartDetail(){
+  const el=document.getElementById('cartDetail');
+  el.innerHTML=cart.map((c,i)=>`<div class="ci"><div><span class="ci-q">${c.qty}x</span><span class="ci-n">${c.name}</span>${c.mods.length?`<div class="ci-m">${c.mods.join(' · ')}</div>`:''}<div class="ci-x" onclick="rmCart(${i})">Quitar</div></div><span class="ci-p">$${c.p*c.qty}</span></div>`).join('');
+}
+
+function toggleCartDetail(){
+  showCart=!showCart;
+  document.getElementById('cartDetail').classList.toggle('show',showCart);
+}
+
+function rmCart(i){cart.splice(i,1);renderCartBar();}
+
+function sendOrder(){
+  const total=cart.reduce((s,c)=>s+c.p*c.qty,0);
+  toast(`Orden enviada a cocina — $${total}`);
+  cart=[];showCart=false;
+  document.getElementById('cartDetail').classList.remove('show');
+  renderCartBar();
+}
+
+function setCat(id){activeCat=id;renderTabs();renderGrid();}
+function togStk(id){
+  stock[id]=!stock[id];renderStk();renderGrid();
+  toast(stock[id]?`${STK.find(s=>s.id===id).name} disponible`:`${STK.find(s=>s.id===id).name} AGOTADO`);
+}
+function toggleLoc(){
+  loc=loc==='zapopan'?'ameca':'zapopan';
+  document.getElementById('loc').textContent=loc==='zapopan'?'Zapopan':'Ameca';
+  toast(`Sucursal: ${loc==='zapopan'?'Zapopan':'Ameca'}`);
+}
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+// INIT
+renderStk();renderTabs();renderGrid();
+</script>
+</body>
+</html>
