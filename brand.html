@@ -552,6 +552,7 @@
     <a href="#typography">Tipografia</a>
     <a href="#voice">Voz</a>
     <a href="#applications">Aplicaciones</a>
+    <a href="#components">Componentes</a>
     <a href="#press">Prensa</a>
   </div>
   <span class="nav-badge">Brand v2.0</span>
@@ -971,6 +972,187 @@
   </div>
 </section>
 
+<!-- COMPONENTS -->
+<section class="section-wide" id="components" style="background:var(--beige);">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="section-label">09 &mdash; Componentes UI</div>
+    <div class="section-title">Botones, inputs y elementos.</div>
+    <div class="section-desc">Componentes reutilizables para la página web, redes sociales y el POS. Click en cualquier botón para copiar el código CSS.</div>
+
+    <!-- Buttons -->
+    <div style="margin-top:60px;">
+      <div style="font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gris-claro);margin-bottom:24px;">Botones</div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:32px;background:white;border-radius:16px;border:1px solid rgba(0,0,0,0.06);margin-bottom:16px;">
+        <button onclick="copyCSS('btn-primary')" style="padding:14px 32px;background:#8B2500;color:#F5E6D0;border:none;border-radius:100px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;transition:all 0.3s;">Primario</button>
+        <button onclick="copyCSS('btn-secondary')" style="padding:14px 32px;background:transparent;color:#1A1A1A;border:1.5px solid rgba(0,0,0,0.08);border-radius:100px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;transition:all 0.3s;">Secundario</button>
+        <button onclick="copyCSS('btn-outline')" style="padding:14px 32px;background:transparent;color:#8B2500;border:1.5px solid #8B2500;border-radius:100px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;transition:all 0.3s;">Outline</button>
+        <button onclick="copyCSS('btn-ghost')" style="padding:14px 32px;background:transparent;color:#6B6B6B;border:none;border-radius:100px;font-family:'Inter',sans-serif;font-size:13px;font-weight:500;letter-spacing:0.04em;cursor:pointer;text-decoration:underline;text-underline-offset:4px;">Ghost / Link</button>
+      </div>
+
+      <!-- Dark bg buttons -->
+      <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:32px;background:#1A1A1A;border-radius:16px;margin-bottom:16px;">
+        <button onclick="copyCSS('btn-primary-dark')" style="padding:14px 32px;background:#D4752E;color:white;border:none;border-radius:100px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;">Primario (oscuro)</button>
+        <button onclick="copyCSS('btn-secondary-dark')" style="padding:14px 32px;background:transparent;color:#F5E6D0;border:1.5px solid rgba(255,255,255,0.15);border-radius:100px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;">Secundario (oscuro)</button>
+        <button onclick="copyCSS('btn-outline-dark')" style="padding:14px 32px;background:transparent;color:#D4752E;border:1.5px solid #D4752E;border-radius:100px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;">Outline (oscuro)</button>
+      </div>
+
+      <!-- Button sizes -->
+      <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:32px;background:white;border-radius:16px;border:1px solid rgba(0,0,0,0.06);margin-bottom:16px;">
+        <button style="padding:8px 18px;background:#8B2500;color:#F5E6D0;border:none;border-radius:100px;font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;">Small</button>
+        <button style="padding:14px 32px;background:#8B2500;color:#F5E6D0;border:none;border-radius:100px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;">Medium (default)</button>
+        <button style="padding:18px 40px;background:#8B2500;color:#F5E6D0;border:none;border-radius:100px;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;">Large</button>
+      </div>
+
+      <!-- Icon buttons -->
+      <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;padding:32px;background:white;border-radius:16px;border:1px solid rgba(0,0,0,0.06);margin-bottom:16px;">
+        <button style="padding:14px 32px;background:#2D5016;color:white;border:none;border-radius:100px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;">&#x2713; Enviar a Cocina</button>
+        <button style="padding:14px 32px;background:#C0392B;color:white;border:none;border-radius:100px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;">&#x2717; Agotado</button>
+        <button style="padding:14px 32px;background:#D4752E;color:white;border:none;border-radius:100px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;">&#x1F4E6; Pedir por Uber Eats</button>
+      </div>
+    </div>
+
+    <!-- Badges & Tags -->
+    <div style="margin-top:48px;">
+      <div style="font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gris-claro);margin-bottom:24px;">Badges y Tags</div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:32px;background:white;border-radius:16px;border:1px solid rgba(0,0,0,0.06);">
+        <span style="display:inline-block;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:5px 14px;border-radius:100px;background:rgba(200,164,86,0.15);color:#C8A456;">Popular</span>
+        <span style="display:inline-block;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:5px 14px;border-radius:100px;background:rgba(45,80,22,0.1);color:#2D5016;">Nuevo</span>
+        <span style="display:inline-block;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:5px 14px;border-radius:100px;background:#C0392B;color:white;">Agotado</span>
+        <span style="display:inline-block;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:5px 14px;border-radius:100px;background:rgba(212,117,46,0.1);color:#D4752E;">Matriz &middot; Desde 1990</span>
+        <span style="display:inline-block;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:5px 14px;border-radius:100px;background:#8B2500;color:#F5E6D0;">4 Generaciones</span>
+        <span style="display:inline-block;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:5px 14px;border-radius:100px;border:1px solid rgba(0,0,0,0.08);color:#6B6B6B;">Sucursal</span>
+      </div>
+    </div>
+
+    <!-- Cards -->
+    <div style="margin-top:48px;">
+      <div style="font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gris-claro);margin-bottom:24px;">Cards</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+        <!-- Menu card -->
+        <div style="background:white;border-radius:16px;padding:24px;border:1px solid rgba(0,0,0,0.06);cursor:pointer;transition:all 0.3s;" onmouseover="this.style.boxShadow='0 12px 40px rgba(0,0,0,0.08)';this.style.transform='translateY(-2px)'" onmouseout="this.style.boxShadow='none';this.style.transform='none'">
+          <span style="display:inline-block;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:rgba(200,164,86,0.15);color:#C8A456;margin-bottom:10px;">Popular</span>
+          <div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:600;margin-bottom:4px;">Menudo Grande</div>
+          <div style="font-size:12px;font-weight:300;color:#6B6B6B;margin-bottom:12px;">Pedazo, libro, callo, ranilla y pata.</div>
+          <div style="font-size:16px;font-weight:600;color:#D4752E;">$160</div>
+        </div>
+        <!-- Location card -->
+        <div style="background:#FAF6F0;border-radius:16px;padding:24px;border:1px solid rgba(0,0,0,0.06);">
+          <span style="display:inline-block;font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px;border-radius:100px;background:rgba(212,117,46,0.1);color:#D4752E;margin-bottom:10px;">Matriz &middot; Desde 1990</span>
+          <div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:600;margin-bottom:8px;">Ameca, Jalisco</div>
+          <div style="font-size:13px;font-weight:300;color:#6B6B6B;line-height:1.7;">Calz. Flavio Romero 69-B<br>Mar-Sáb 6am-12:30pm</div>
+        </div>
+        <!-- Rating card -->
+        <div style="background:#1A1A1A;border-radius:16px;padding:24px;text-align:center;">
+          <div style="font-family:'Playfair Display',serif;font-size:42px;font-weight:700;color:#C8A456;line-height:1;">4.8</div>
+          <div style="color:#C8A456;font-size:14px;margin:6px 0;letter-spacing:2px;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <div style="font-size:12px;font-weight:500;color:rgba(245,230,208,0.6);">Uber Eats &middot; Zapopan</div>
+          <div style="font-size:11px;font-weight:300;color:rgba(245,230,208,0.3);margin-top:4px;">3,000+ reseñas</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form elements -->
+    <div style="margin-top:48px;">
+      <div style="font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gris-claro);margin-bottom:24px;">Inputs y Formularios (POS)</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:32px;background:white;border-radius:16px;border:1px solid rgba(0,0,0,0.06);">
+        <!-- Text input -->
+        <div>
+          <label style="display:block;font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#999;margin-bottom:8px;">Nombre del cliente</label>
+          <input type="text" placeholder="Ej: Mesa 5" style="width:100%;padding:12px 16px;border:1px solid rgba(0,0,0,0.08);border-radius:12px;font-family:'Inter',sans-serif;font-size:14px;outline:none;transition:border 0.2s;" onfocus="this.style.borderColor='#8B2500'" onblur="this.style.borderColor='rgba(0,0,0,0.08)'">
+        </div>
+        <!-- Select -->
+        <div>
+          <label style="display:block;font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#999;margin-bottom:8px;">Sucursal</label>
+          <select style="width:100%;padding:12px 16px;border:1px solid rgba(0,0,0,0.08);border-radius:12px;font-family:'Inter',sans-serif;font-size:14px;background:white;outline:none;cursor:pointer;">
+            <option>Ameca (Matriz)</option>
+            <option>Zapopan</option>
+          </select>
+        </div>
+        <!-- Toggle -->
+        <div>
+          <label style="display:block;font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#999;margin-bottom:8px;">Inventario</label>
+          <div style="display:flex;gap:8px;">
+            <div style="display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;background:#f0faf0;border:1px solid #c8e6c8;cursor:pointer;">
+              <div style="width:8px;height:8px;border-radius:50%;background:#2D5016;"></div>
+              <span style="font-size:12px;font-weight:500;">Menudo</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;background:#fff5f5;border:1px solid #ffcdd2;cursor:pointer;">
+              <div style="width:8px;height:8px;border-radius:50%;background:#C0392B;"></div>
+              <span style="font-size:12px;font-weight:500;color:#C0392B;text-decoration:line-through;">Costilla</span>
+            </div>
+          </div>
+        </div>
+        <!-- Quantity -->
+        <div>
+          <label style="display:block;font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#999;margin-bottom:8px;">Cantidad</label>
+          <div style="display:flex;align-items:center;gap:16px;">
+            <button style="width:40px;height:40px;border-radius:50%;border:1px solid rgba(0,0,0,0.08);background:white;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;">−</button>
+            <span style="font-size:22px;font-weight:600;min-width:30px;text-align:center;">1</span>
+            <button style="width:40px;height:40px;border-radius:50%;border:1px solid rgba(0,0,0,0.08);background:white;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CSS Code Block -->
+    <div style="margin-top:48px;">
+      <div style="font-size:10px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gris-claro);margin-bottom:24px;">Código CSS — Botones</div>
+      <div style="background:#1A1A1A;border-radius:16px;padding:32px;overflow-x:auto;">
+        <pre style="font-family:'SF Mono','Fira Code','Courier New',monospace;font-size:12px;line-height:2;color:rgba(255,255,255,0.7);"><span style="color:#7EC8E3;">.btn</span> {
+  <span style="color:rgba(255,255,255,0.4);">font-family:</span> <span style="color:#D4752E;">'Inter', sans-serif</span>;
+  <span style="color:rgba(255,255,255,0.4);">font-size:</span> <span style="color:#D4752E;">0.8rem</span>;
+  <span style="color:rgba(255,255,255,0.4);">font-weight:</span> <span style="color:#D4752E;">600</span>;
+  <span style="color:rgba(255,255,255,0.4);">letter-spacing:</span> <span style="color:#D4752E;">0.06em</span>;
+  <span style="color:rgba(255,255,255,0.4);">text-transform:</span> <span style="color:#D4752E;">uppercase</span>;
+  <span style="color:rgba(255,255,255,0.4);">padding:</span> <span style="color:#D4752E;">1rem 2rem</span>;
+  <span style="color:rgba(255,255,255,0.4);">border-radius:</span> <span style="color:#D4752E;">100px</span>;
+  <span style="color:rgba(255,255,255,0.4);">border:</span> <span style="color:#D4752E;">none</span>;
+  <span style="color:rgba(255,255,255,0.4);">cursor:</span> <span style="color:#D4752E;">pointer</span>;
+  <span style="color:rgba(255,255,255,0.4);">transition:</span> <span style="color:#D4752E;">all 0.3s ease</span>;
+}
+
+<span style="color:#7EC8E3;">.btn-primary</span> {
+  <span style="color:rgba(255,255,255,0.4);">background:</span> <span style="color:#D4752E;">#8B2500</span>; <span style="color:rgba(255,255,255,0.3);">/* Rojo Menudo */</span>
+  <span style="color:rgba(255,255,255,0.4);">color:</span> <span style="color:#D4752E;">#F5E6D0</span>; <span style="color:rgba(255,255,255,0.3);">/* Crema Tortilla */</span>
+}
+
+<span style="color:#7EC8E3;">.btn-secondary</span> {
+  <span style="color:rgba(255,255,255,0.4);">background:</span> <span style="color:#D4752E;">transparent</span>;
+  <span style="color:rgba(255,255,255,0.4);">color:</span> <span style="color:#D4752E;">#1A1A1A</span>;
+  <span style="color:rgba(255,255,255,0.4);">border:</span> <span style="color:#D4752E;">1.5px solid rgba(0,0,0,0.08)</span>;
+}
+
+<span style="color:#7EC8E3;">.btn-outline</span> {
+  <span style="color:rgba(255,255,255,0.4);">background:</span> <span style="color:#D4752E;">transparent</span>;
+  <span style="color:rgba(255,255,255,0.4);">color:</span> <span style="color:#D4752E;">#8B2500</span>;
+  <span style="color:rgba(255,255,255,0.4);">border:</span> <span style="color:#D4752E;">1.5px solid #8B2500</span>;
+}
+
+<span style="color:#7EC8E3;">.btn-success</span> {
+  <span style="color:rgba(255,255,255,0.4);">background:</span> <span style="color:#D4752E;">#2D5016</span>; <span style="color:rgba(255,255,255,0.3);">/* Verde Cilantro */</span>
+  <span style="color:rgba(255,255,255,0.4);">color:</span> <span style="color:#D4752E;">white</span>;
+}
+
+<span style="color:#7EC8E3;">.btn-danger</span> {
+  <span style="color:rgba(255,255,255,0.4);">background:</span> <span style="color:#D4752E;">#C0392B</span>;
+  <span style="color:rgba(255,255,255,0.4);">color:</span> <span style="color:#D4752E;">white</span>;
+}
+
+<span style="color:#7EC8E3;">.badge</span> {
+  <span style="color:rgba(255,255,255,0.4);">font-size:</span> <span style="color:#D4752E;">0.625rem</span>;
+  <span style="color:rgba(255,255,255,0.4);">font-weight:</span> <span style="color:#D4752E;">700</span>;
+  <span style="color:rgba(255,255,255,0.4);">letter-spacing:</span> <span style="color:#D4752E;">0.1em</span>;
+  <span style="color:rgba(255,255,255,0.4);">text-transform:</span> <span style="color:#D4752E;">uppercase</span>;
+  <span style="color:rgba(255,255,255,0.4);">padding:</span> <span style="color:#D4752E;">0.35rem 0.875rem</span>;
+  <span style="color:rgba(255,255,255,0.4);">border-radius:</span> <span style="color:#D4752E;">100px</span>;
+}</pre>
+      </div>
+    </div>
+
+  </div>
+</section>
+
 <!-- PRESS -->
 <section class="section-wide press-section" id="press">
   <div style="max-width:1200px;margin:0 auto;">
@@ -1003,6 +1185,18 @@
 <div class="toast" id="toast"></div>
 
 <script>
+function copyCSS(type) {
+  const css = {
+    'btn-primary': 'background: #8B2500; color: #F5E6D0; border: none; border-radius: 100px; font-family: Inter, sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 1rem 2rem; cursor: pointer;',
+    'btn-secondary': 'background: transparent; color: #1A1A1A; border: 1.5px solid rgba(0,0,0,0.08); border-radius: 100px; font-family: Inter, sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 1rem 2rem; cursor: pointer;',
+    'btn-outline': 'background: transparent; color: #8B2500; border: 1.5px solid #8B2500; border-radius: 100px; font-family: Inter, sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 1rem 2rem; cursor: pointer;',
+    'btn-ghost': 'background: transparent; color: #6B6B6B; border: none; font-family: Inter, sans-serif; font-size: 0.8rem; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; cursor: pointer;',
+    'btn-primary-dark': 'background: #D4752E; color: white; border: none; border-radius: 100px; font-family: Inter, sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 1rem 2rem; cursor: pointer;',
+    'btn-secondary-dark': 'background: transparent; color: #F5E6D0; border: 1.5px solid rgba(255,255,255,0.15); border-radius: 100px; font-family: Inter, sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 1rem 2rem; cursor: pointer;',
+    'btn-outline-dark': 'background: transparent; color: #D4752E; border: 1.5px solid #D4752E; border-radius: 100px; font-family: Inter, sans-serif; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 1rem 2rem; cursor: pointer;'
+  };
+  navigator.clipboard.writeText(css[type] || type).then(() => showToast('CSS copiado: ' + type));
+}
 function copyColor(hex) {
   navigator.clipboard.writeText(hex).then(() => showToast('Copiado: ' + hex));
 }
