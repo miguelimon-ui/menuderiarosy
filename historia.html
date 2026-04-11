@@ -10,356 +10,432 @@
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 :root {
-  --rojo: #8B2500;
-  --naranja: #D4752E;
-  --crema: #F5E6D0;
-  --negro: #1A1A1A;
-  --beige: #FAF6F0;
-  --blanco: #FFFFFF;
-  --gris: #6B5E52;
-  --gris-claro: #9A8D80;
-  --dorado: #C8A456;
-  --verde: #2D5016;
+  --rojo:#8B2500; --naranja:#D4752E; --crema:#F5E6D0; --negro:#1A1A1A;
+  --beige:#FAF6F0; --blanco:#FFFFFF; --gris:#6B5E52; --gris-claro:#9A8D80;
+  --dorado:#C8A456; --verde:#2D5016;
 }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-font-smoothing:antialiased}
+body{font-family:'Inter',sans-serif;color:var(--negro);background:var(--negro);overflow-x:hidden;line-height:1.7}
 
-*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
-html { scroll-behavior:smooth; -webkit-font-smoothing:antialiased; }
-body {
-  font-family:'Inter',sans-serif; color:var(--negro);
-  background:var(--negro); overflow-x:hidden; line-height:1.7;
-}
+/* Progress */
+.progress{position:fixed;top:0;left:0;height:3px;z-index:200;background:var(--naranja);width:0%;transition:width 0.05s linear}
 
 /* Nav */
-.nav {
-  position:fixed; top:0; left:0; right:0; z-index:100;
-  padding:0 2rem; height:64px;
-  display:flex; align-items:center; justify-content:space-between;
-  transition:all 0.4s;
-}
-.nav.scrolled { background:rgba(26,26,26,0.9); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); }
-.nav-logo { font-family:'Dancing Script',cursive; font-size:1.75rem; font-weight:700; color:var(--blanco); }
-.nav-back {
-  font-size:0.8rem; font-weight:500; color:rgba(255,255,255,0.5);
-  text-decoration:none; transition:color 0.2s; letter-spacing:0.04em;
-}
-.nav-back:hover { color:var(--blanco); }
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 2rem;height:64px;display:flex;align-items:center;justify-content:space-between;background:rgba(26,26,26,0.9);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.05)}
+.nav-logo{font-family:'Dancing Script',cursive;font-size:1.75rem;font-weight:700;color:var(--blanco);text-decoration:none}
+.nav-back{font-size:0.8rem;font-weight:500;color:rgba(255,255,255,0.4);text-decoration:none;letter-spacing:0.04em}
+.nav-back:hover{color:var(--blanco)}
 
-/* ====== SCROLL SECTIONS ====== */
-.scroll-section {
-  min-height:100vh; display:flex; align-items:center; justify-content:center;
-  padding:6rem 2rem; position:relative; overflow:hidden;
+/* ====== HERO ====== */
+.hero-full{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:6rem 2rem;position:relative;
+  background:var(--negro);overflow:hidden;
 }
+.hero-full::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 60%, rgba(139,37,0,0.12) 0%, transparent 60%);
+}
+.hero-inner{position:relative;z-index:2;max-width:800px}
+.hero-label{font-size:0.7rem;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--dorado);margin-bottom:2rem}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(3rem,8vw,6rem);font-weight:700;color:var(--blanco);line-height:1.05;margin-bottom:1.5rem}
+.hero-sub{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(1rem,2.5vw,1.4rem);color:rgba(245,230,208,0.45);font-weight:400}
+.hero-scroll{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);color:rgba(255,255,255,0.2);font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;animation:pulse 2s ease infinite}
+@keyframes pulse{0%,100%{opacity:0.2;transform:translateX(-50%) translateY(0)}50%{opacity:0.6;transform:translateX(-50%) translateY(8px)}}
 
-/* Scene content */
-.scene {
-  max-width:900px; text-align:center; position:relative; z-index:2;
-  opacity:0; transform:translateY(60px);
-  transition:opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1);
-}
-.scene.visible { opacity:1; transform:translateY(0); }
+/* ====== STICKY SCROLLYTELLING ====== */
+.story-container{position:relative}
 
-/* Background elements */
-.bg-glow {
-  position:absolute; border-radius:50%; pointer-events:none;
-  filter:blur(80px); opacity:0; transition:opacity 1.2s ease;
+.story-visual{
+  position:sticky;top:0;height:100vh;width:100%;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;z-index:1;
 }
-.scroll-section.in-view .bg-glow { opacity:1; }
+.visual-layer{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:1rem;
+  opacity:0;transition:opacity 0.8s ease;
+  padding:2rem;
+}
+.visual-layer.active{opacity:1}
 
-/* Typography */
-.scene-label {
-  font-size:0.7rem; font-weight:600; letter-spacing:0.2em;
-  text-transform:uppercase; color:var(--naranja); margin-bottom:2rem;
+/* Visual placeholders */
+.visual-placeholder{
+  width:100%;max-width:500px;aspect-ratio:4/3;
+  border-radius:20px;display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:0.75rem;padding:2rem;text-align:center;
+  position:relative;overflow:hidden;
 }
-.scene-title {
-  font-family:'Playfair Display',serif; font-weight:700;
-  font-size:clamp(2.5rem,6vw,4.5rem); line-height:1.1;
-  margin-bottom:1.5rem;
-}
-.scene-subtitle {
-  font-family:'Playfair Display',serif; font-style:italic;
-  font-size:clamp(1.25rem,3vw,2rem); font-weight:400;
-  line-height:1.4; margin-bottom:1.5rem;
-}
-.scene-text {
-  font-size:clamp(1rem,2vw,1.15rem); font-weight:300;
-  line-height:1.9; max-width:650px; margin:0 auto;
-}
-.scene-quote {
-  font-family:'Playfair Display',serif; font-style:italic;
-  font-size:clamp(1.5rem,4vw,2.75rem); font-weight:400;
-  line-height:1.4; max-width:750px; margin:0 auto;
-}
-.scene-big-num {
-  font-family:'Playfair Display',serif; font-weight:700;
-  font-size:clamp(6rem,15vw,12rem); line-height:0.9;
-  opacity:0.12; position:absolute; top:50%; left:50%;
-  transform:translate(-50%,-55%); z-index:1; pointer-events:none;
-}
+.vp-icon{font-size:4rem;opacity:0.5}
+.vp-label{font-size:0.7rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.6)}
+.vp-note{font-size:0.65rem;font-weight:300;color:rgba(255,255,255,0.3);max-width:280px}
 
-/* Colors per section */
-.s-dark { background:var(--negro); color:var(--crema); }
-.s-cream { background:var(--crema); color:var(--negro); }
-.s-beige { background:var(--beige); color:var(--negro); }
-.s-rojo { background:var(--rojo); color:var(--crema); }
-.s-white { background:var(--blanco); color:var(--negro); }
+/* Text steps */
+.story-steps{position:relative;z-index:2;pointer-events:none}
+.story-step{
+  min-height:100vh;display:flex;align-items:center;
+  padding:2rem;
+}
+.step-content{
+  max-width:440px;padding:2.5rem;
+  background:rgba(250,246,240,0.95);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-radius:20px;border:1px solid rgba(0,0,0,0.06);
+  box-shadow:0 20px 60px rgba(0,0,0,0.15);
+  pointer-events:auto;
+  opacity:0;transform:translateY(40px);
+  transition:opacity 0.6s cubic-bezier(0.16,1,0.3,1), transform 0.6s cubic-bezier(0.16,1,0.3,1);
+}
+.step-content.visible{opacity:1;transform:translateY(0)}
+.step-content.right{margin-left:auto}
+.step-content.center{margin:0 auto;text-align:center;max-width:560px}
 
-/* Divider line */
-.scene-line {
-  width:40px; height:1px; margin:2rem auto;
-  opacity:0.3;
-}
-.s-dark .scene-line { background:var(--dorado); }
-.s-cream .scene-line, .s-beige .scene-line, .s-white .scene-line { background:var(--naranja); }
-.s-rojo .scene-line { background:rgba(255,255,255,0.3); }
+.step-label{font-size:0.65rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--naranja);margin-bottom:0.75rem}
+.step-title{font-family:'Playfair Display',serif;font-size:1.75rem;font-weight:700;line-height:1.2;margin-bottom:0.75rem;color:var(--negro)}
+.step-text{font-size:0.95rem;font-weight:300;color:var(--gris);line-height:1.8}
+.step-quote{font-family:'Playfair Display',serif;font-style:italic;font-size:1.35rem;color:var(--rojo);line-height:1.5;margin-top:0.5rem}
 
-/* Icon / emoji */
-.scene-icon {
-  font-size:3rem; margin-bottom:1.5rem; opacity:0.6;
-  display:block;
+/* ====== FULL-WIDTH QUOTE ====== */
+.full-quote{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:4rem 2rem;position:relative;
 }
+.full-quote.bg-rojo{background:var(--rojo)}
+.full-quote.bg-cream{background:var(--crema)}
+.full-quote.bg-dark{background:var(--negro)}
+.fq-inner{max-width:750px;opacity:0;transform:translateY(40px);transition:opacity 0.8s ease,transform 0.8s ease}
+.fq-inner.visible{opacity:1;transform:translateY(0)}
+.fq-text{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(1.5rem,4vw,2.75rem);font-weight:400;line-height:1.4}
+.fq-attr{font-family:'Inter',sans-serif;font-size:0.75rem;font-weight:400;letter-spacing:0.1em;margin-top:1.5rem;opacity:0.5}
+.fq-line{width:40px;height:1px;margin:1.5rem auto;opacity:0.3}
 
-/* Timeline dots (horizontal) */
-.timeline-h {
-  display:flex; gap:2rem; justify-content:center;
-  flex-wrap:wrap; margin-top:3rem;
+/* ====== MEMORIAL ====== */
+.memorial{
+  padding:8rem 2rem;background:var(--negro);text-align:center;
+  position:relative;overflow:hidden;
 }
-.timeline-h-item {
-  display:flex; align-items:center; gap:0.75rem;
+.memorial::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 50% 50%, rgba(200,164,86,0.06) 0%, transparent 50%);
 }
-.timeline-h-dot {
-  width:10px; height:10px; border-radius:50%; flex-shrink:0;
+.memorial-inner{position:relative;z-index:2;max-width:800px;margin:0 auto}
+.memorial-label{font-size:0.7rem;font-weight:600;letter-spacing:0.25em;text-transform:uppercase;color:var(--dorado);margin-bottom:3rem}
+.memorial-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-bottom:3rem}
+.memorial-card{
+  padding:3rem 2rem;border-radius:20px;
+  background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);
+  transition:all 0.3s;
 }
-.s-dark .timeline-h-dot { background:var(--naranja); }
-.s-cream .timeline-h-dot { background:var(--rojo); }
-.timeline-h-text {
-  font-size:0.9rem; font-weight:300;
+.memorial-card:hover{background:rgba(255,255,255,0.05);border-color:rgba(200,164,86,0.2)}
+.mc-photo{
+  width:120px;height:120px;border-radius:50%;margin:0 auto 1.5rem;
+  display:flex;align-items:center;justify-content:center;
+  font-size:3rem;overflow:hidden;
 }
-.timeline-h-text strong { font-weight:600; }
+.mc-photo.abuelo{background:linear-gradient(135deg,rgba(139,37,0,0.2),rgba(212,117,46,0.15));border:2px solid rgba(200,164,86,0.2)}
+.mc-photo.bisabuela{background:linear-gradient(135deg,rgba(200,164,86,0.15),rgba(245,230,208,0.1));border:2px solid rgba(200,164,86,0.2)}
+.mc-name{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--crema);margin-bottom:0.25rem}
+.mc-role{font-size:0.7rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--dorado);margin-bottom:1rem}
+.mc-desc{font-size:0.9rem;font-weight:300;color:rgba(245,230,208,0.5);line-height:1.7}
+.memorial-quote{
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:1.25rem;color:rgba(245,230,208,0.6);
+  line-height:1.6;max-width:550px;margin:0 auto;
+  padding-top:3rem;border-top:1px solid rgba(255,255,255,0.06);
+}
+.memorial-cross{font-size:1.5rem;color:var(--dorado);margin-bottom:1rem;opacity:0.5}
 
-/* CTA */
-.cta-group {
-  display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;
-  margin-top:3rem;
+/* ====== CTA FINAL ====== */
+.final-cta{
+  padding:6rem 2rem;background:var(--beige);text-align:center;
 }
-.btn-cta {
-  display:inline-flex; align-items:center; gap:0.5rem;
-  font-size:0.8rem; font-weight:600; letter-spacing:0.06em;
-  text-transform:uppercase; padding:1rem 2.5rem;
-  border-radius:100px; text-decoration:none; transition:all 0.3s;
-}
-.btn-cta-primary { background:var(--rojo); color:var(--crema); }
-.btn-cta-primary:hover { background:var(--negro); transform:translateY(-2px); box-shadow:0 12px 40px rgba(0,0,0,0.15); }
-.btn-cta-secondary { background:transparent; color:var(--negro); border:1.5px solid rgba(0,0,0,0.12); }
-.btn-cta-secondary:hover { border-color:var(--rojo); color:var(--rojo); }
-.btn-cta-light { background:rgba(255,255,255,0.1); color:var(--crema); border:1px solid rgba(255,255,255,0.15); }
-.btn-cta-light:hover { background:rgba(255,255,255,0.2); }
+.final-cta .fc-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3rem);font-weight:700;margin-bottom:1rem}
+.final-cta .fc-sub{font-size:1rem;font-weight:300;color:var(--gris);margin-bottom:2.5rem;max-width:500px;margin-left:auto;margin-right:auto}
+.cta-group{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-cta{display:inline-flex;align-items:center;gap:0.5rem;font-size:0.8rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;padding:1rem 2.5rem;border-radius:100px;text-decoration:none;transition:all 0.3s}
+.btn-primary{background:var(--rojo);color:var(--crema)}
+.btn-primary:hover{background:var(--negro);transform:translateY(-2px);box-shadow:0 12px 40px rgba(0,0,0,0.15)}
+.btn-secondary{background:transparent;color:var(--negro);border:1.5px solid rgba(0,0,0,0.1)}
+.btn-secondary:hover{border-color:var(--rojo);color:var(--rojo)}
 
-/* Progress bar */
-.progress-bar {
-  position:fixed; top:0; left:0; height:3px; z-index:200;
-  background:var(--naranja); width:0%; transition:width 0.1s;
-}
+/* Footer */
+.footer{background:var(--negro);padding:3rem 2rem;text-align:center}
+.footer .f-logo{font-family:'Dancing Script',cursive;font-size:2rem;color:var(--blanco)}
+.footer .f-text{font-size:0.75rem;color:rgba(255,255,255,0.2);margin-top:0.75rem}
+.footer .f-domain{font-size:0.8rem;color:var(--naranja);margin-top:1rem;letter-spacing:0.1em}
 
 /* Responsive */
-@media (max-width:768px) {
-  .scroll-section { padding:4rem 1.5rem; }
-  .scene-big-num { font-size:8rem; }
-  .timeline-h { gap:1rem; }
+@media(max-width:768px){
+  .step-content{max-width:100%;margin:0 1rem!important;padding:2rem}
+  .step-content.right{margin:0 1rem!important}
+  .memorial-grid{grid-template-columns:1fr;gap:2rem}
+  .visual-placeholder{max-width:90%;aspect-ratio:1}
 }
 </style>
 </head>
 <body>
 
-<div class="progress-bar" id="progressBar"></div>
+<div class="progress" id="progress"></div>
 
-<nav class="nav" id="nav">
+<nav class="nav">
   <a href="/" class="nav-logo">Rosy</a>
   <a href="/" class="nav-back">&larr; Volver al inicio</a>
 </nav>
 
-<!-- ===== SCENE 1: OPENING ===== -->
-<section class="scroll-section s-dark" data-scene>
-  <div class="bg-glow" style="width:500px;height:500px;background:rgba(139,37,0,0.15);top:-20%;right:-10%;"></div>
-  <div class="scene-big-num" style="color:var(--rojo);">R</div>
-  <div class="scene">
-    <div class="scene-label">Nuestra Historia</div>
-    <div class="scene-title">Todo empezó con un local en Ameca.</div>
-    <div class="scene-line"></div>
-    <div class="scene-text" style="color:rgba(245,230,208,0.6);">
-      Y un abuelo con sentido del humor.
-    </div>
+<!-- ====== HERO ====== -->
+<section class="hero-full">
+  <div class="hero-inner">
+    <div class="hero-label">Menudería Rosy &middot; Desde Ameca, Jalisco</div>
+    <h1 class="hero-title">Nuestra<br>Historia</h1>
+    <p class="hero-sub">Cuatro generaciones. Una receta. Una familia.</p>
   </div>
+  <div class="hero-scroll">Scroll &darr;</div>
 </section>
 
-<!-- ===== SCENE 2: THE NAME ===== -->
-<section class="scroll-section s-cream" data-scene>
-  <div class="bg-glow" style="width:400px;height:400px;background:rgba(212,117,46,0.12);bottom:-15%;left:-5%;"></div>
-  <div class="scene">
-    <span class="scene-icon">&#x1F375;</span>
-    <div class="scene-text" style="color:var(--gris);">
-      Al abuelo le ofrecieron un local. Decidió poner un negocio de menudo. Su esposa se llamaba <strong>Rosa</strong>, y ya tenía su propia menudería.
-    </div>
-    <div class="scene-line"></div>
-    <div class="scene-subtitle" style="color:var(--rojo);">
-      Él le puso "Rosy".<br>Solo para darle la contraria.
-    </div>
-    <div class="scene-text" style="color:var(--gris-claro);margin-top:1rem;">
-      Y así, casi de broma, nació el nombre que hoy lleva cuatro generaciones.
-    </div>
-  </div>
-</section>
-
-<!-- ===== SCENE 3: THE RECIPE ===== -->
-<section class="scroll-section s-dark" data-scene>
-  <div class="bg-glow" style="width:600px;height:600px;background:rgba(200,164,86,0.08);top:10%;left:-15%;"></div>
-  <div class="scene">
-    <span class="scene-icon">&#x1F9D1;&#x200D;&#x1F373;</span>
-    <div class="scene-title" style="font-size:clamp(2rem,5vw,3.5rem);">La bisabuela vino<br>y enseñó la receta.</div>
-    <div class="scene-line"></div>
-    <div class="scene-text" style="color:rgba(245,230,208,0.6);">
-      Doña Rosa era vergonzosa e insegura. La idea del negocio no le agradó mucho al principio. Pero su mamá vino, se paró en la cocina, y le enseñó a preparar el menudo que había alimentado a la familia por generaciones.
-    </div>
-  </div>
-</section>
-
-<!-- ===== SCENE 4: THE BEGINNING ===== -->
-<section class="scroll-section s-beige" data-scene>
-  <div class="scene-big-num" style="color:var(--naranja);">1-2</div>
-  <div class="scene">
-    <div class="scene-label">Los primeros días</div>
-    <div class="scene-title" style="font-size:clamp(2rem,5vw,3.5rem);">Un plato. Dos platos.</div>
-    <div class="scene-line"></div>
-    <div class="scene-text" style="color:var(--gris);">
-      Eso era todo lo que se vendía al principio. Pero las amistades del abuelo en el rancho empezaron a llegar. A probar. A regresar. Y trajeron a más gente. Y la gente no dejó de venir.
-    </div>
-  </div>
-</section>
-
-<!-- ===== SCENE 5: THE EVOLUTION ===== -->
-<section class="scroll-section s-dark" data-scene>
-  <div class="bg-glow" style="width:500px;height:500px;background:rgba(45,80,22,0.1);bottom:0;right:-10%;"></div>
-  <div class="scene">
-    <span class="scene-icon">&#x1F373;</span>
-    <div class="scene-subtitle" style="color:var(--naranja);">La siguiente generación trajo otra visión.</div>
-    <div class="scene-line"></div>
-    <div class="scene-text" style="color:rgba(245,230,208,0.6);">
-      Cuando operaron al abuelo del ojo, su hija cubrió el negocio. Vio que necesitaba crecer. Metió desayunos. Amplió la carta. El abuelo regresó, le gustó lo que vio, y le ofreció el negocio.
-    </div>
-  </div>
-</section>
-
-<!-- ===== SCENE 6: THE CRISIS ===== -->
-<section class="scroll-section s-rojo" data-scene>
-  <div class="scene">
-    <div class="scene-label" style="color:rgba(255,255,255,0.5);">El momento que lo cambió todo</div>
-    <div class="scene-title">La crisis de<br>las vacas locas.</div>
-    <div class="scene-line"></div>
-    <div class="scene-text" style="color:rgba(245,230,208,0.7);">
-      La preocupación bajó las ventas del menudo. En vez de cerrar, la familia diversificó. Nacieron los desayunos completos. Lo que empezó como un solo plato se convirtió en la mesa completa que servimos cada mañana.
-    </div>
-    <div class="scene-text" style="color:rgba(245,230,208,0.4);margin-top:1.5rem;font-style:italic;">
-      De la crisis salió lo que hoy nos define.
-    </div>
-  </div>
-</section>
-
-<!-- ===== SCENE 7: THE QUOTE ===== -->
-<section class="scroll-section s-cream" data-scene>
-  <div class="bg-glow" style="width:500px;height:500px;background:rgba(139,37,0,0.06);top:-10%;right:10%;"></div>
-  <div class="scene">
-    <div class="scene-quote" style="color:var(--rojo);">
-      "El negocio lo ha sido todo. Nos dio estudio, independencia y seguridad."
-    </div>
-    <div class="scene-line"></div>
-    <div class="scene-text" style="color:var(--gris);margin-top:1rem;">
-      "Yo era una persona que ni la cocina me gustaba. Nunca imaginé dedicarme a esto."
-    </div>
-  </div>
-</section>
-
-<!-- ===== SCENE 8: THE LEGACY ===== -->
-<section class="scroll-section s-dark" data-scene>
-  <div class="scene-big-num" style="color:var(--dorado);">4</div>
-  <div class="scene">
-    <div class="scene-label">Hoy</div>
-    <div class="scene-title">Cuatro generaciones después,<br>la receta sigue en la mesa.</div>
-    <div class="scene-line"></div>
-    <div class="timeline-h">
-      <div class="timeline-h-item">
-        <div class="timeline-h-dot"></div>
-        <span class="timeline-h-text"><strong>Bisabuela</strong> &mdash; La receta</span>
+<!-- ====== STICKY SCROLLYTELLING ====== -->
+<div class="story-container">
+  <div class="story-visual">
+    <!-- Visual layers — change based on scroll position -->
+    <div class="visual-layer active" data-visual="0" style="background:linear-gradient(180deg,#1A1A1A,#2a1a10);">
+      <div class="visual-placeholder" style="background:linear-gradient(135deg,rgba(139,37,0,0.3),rgba(26,26,26,0.8));border:1px solid rgba(200,164,86,0.1);">
+        <div class="vp-icon">&#x1F3D8;&#xFE0F;</div>
+        <div class="vp-label">Imagen: El local original en Ameca</div>
+        <div class="vp-note">Foto del local o ilustración AI del pueblo de Ameca, Jalisco en los años 80-90</div>
       </div>
-      <div class="timeline-h-item">
-        <div class="timeline-h-dot"></div>
-        <span class="timeline-h-text"><strong>Los abuelos</strong> &mdash; El nombre</span>
+    </div>
+    <div class="visual-layer" data-visual="1" style="background:linear-gradient(180deg,#3a1a08,#1a0a02);">
+      <div class="visual-placeholder" style="background:linear-gradient(135deg,rgba(212,117,46,0.25),rgba(139,37,0,0.3));border:1px solid rgba(200,164,86,0.15);">
+        <div class="vp-icon">&#x1F468;&#x200D;&#x1F373;</div>
+        <div class="vp-label">Imagen: El Abuelo Alejandro</div>
+        <div class="vp-note">Retrato del abuelo o ilustración estilizada. El socio fundador que le dio nombre al negocio</div>
       </div>
-      <div class="timeline-h-item">
-        <div class="timeline-h-dot"></div>
-        <span class="timeline-h-text"><strong>Nuestros padres</strong> &mdash; El crecimiento</span>
+    </div>
+    <div class="visual-layer" data-visual="2" style="background:linear-gradient(180deg,#2a1a10,#1A1A1A);">
+      <div class="visual-placeholder" style="background:linear-gradient(135deg,rgba(200,164,86,0.2),rgba(245,230,208,0.1));border:1px solid rgba(200,164,86,0.12);">
+        <div class="vp-icon">&#x1F9D1;&#x200D;&#x1F373;</div>
+        <div class="vp-label">Imagen: La Bisabuela Cata</div>
+        <div class="vp-note">Retrato de la bisabuela o ilustración. La guardiana de la receta original</div>
       </div>
-      <div class="timeline-h-item">
-        <div class="timeline-h-dot"></div>
-        <span class="timeline-h-text"><strong>Nosotros</strong> &mdash; Ameca + Zapopan</span>
+    </div>
+    <div class="visual-layer" data-visual="3" style="background:linear-gradient(180deg,#1A1A1A,#0f0f0f);">
+      <div class="visual-placeholder" style="background:linear-gradient(135deg,rgba(139,37,0,0.4),rgba(212,117,46,0.2));border:1px solid rgba(200,164,86,0.1);">
+        <div class="vp-icon">&#x1F372;</div>
+        <div class="vp-label">Imagen: El menudo servido</div>
+        <div class="vp-note">Foto cenital del plato de menudo. La estrella del negocio</div>
+      </div>
+    </div>
+    <div class="visual-layer" data-visual="4" style="background:linear-gradient(180deg,#1a0a02,#1A1A1A);">
+      <div class="visual-placeholder" style="background:linear-gradient(135deg,rgba(45,80,22,0.2),rgba(212,117,46,0.15));border:1px solid rgba(200,164,86,0.1);">
+        <div class="vp-icon">&#x1F373;</div>
+        <div class="vp-label">Imagen: La cocina / los desayunos</div>
+        <div class="vp-note">Foto de la cocina preparando desayunos, chilaquiles, café de puchero</div>
+      </div>
+    </div>
+    <div class="visual-layer" data-visual="5" style="background:linear-gradient(180deg,#1A1A1A,#0a0a0a);">
+      <div class="visual-placeholder" style="background:linear-gradient(135deg,rgba(200,164,86,0.15),rgba(139,37,0,0.1));border:1px solid rgba(200,164,86,0.08);">
+        <div class="vp-icon">&#x1F46A;</div>
+        <div class="vp-label">Imagen: La familia / el negocio hoy</div>
+        <div class="vp-note">Foto del restaurante actual, la familia, o las dos sucursales</div>
       </div>
     </div>
   </div>
+
+  <div class="story-steps">
+    <!-- Step 0: The beginning -->
+    <div class="story-step" data-step="0">
+      <div class="step-content">
+        <div class="step-label">El inicio</div>
+        <div class="step-title">Todo empezó con un local en Ameca.</div>
+        <div class="step-text">Al abuelo le ofrecieron un local. Y decidió poner un negocio de menudo. Un plato sencillo. Una apuesta de familia.</div>
+      </div>
+    </div>
+
+    <!-- Step 1: The name -->
+    <div class="story-step" data-step="1">
+      <div class="step-content right">
+        <div class="step-label">El nombre</div>
+        <div class="step-title">Le puso "Rosy".</div>
+        <div class="step-text">Su esposa se llamaba Rosa y ya tenía su propia menudería. Él, con su particular sentido del humor, llamó a la suya "Rosy". Solo para darle la contraria.</div>
+        <div class="step-quote">"Y así, casi de broma, nació el nombre que hoy lleva cuatro generaciones."</div>
+      </div>
+    </div>
+
+    <!-- Step 2: The recipe -->
+    <div class="story-step" data-step="2">
+      <div class="step-content">
+        <div class="step-label">La receta</div>
+        <div class="step-title">La bisabuela vino y enseñó la receta.</div>
+        <div class="step-text">Doña Rosa era vergonzosa e insegura. La idea del negocio no le convenció al principio. Pero su mamá se paró en la cocina y le enseñó a preparar el menudo que había alimentado a la familia por generaciones.</div>
+      </div>
+    </div>
+
+    <!-- Step 3: First days -->
+    <div class="story-step" data-step="3">
+      <div class="step-content right">
+        <div class="step-label">Los primeros días</div>
+        <div class="step-title">Un plato. Dos platos.</div>
+        <div class="step-text">Eso era todo lo que se vendía al principio. Pero las amistades del abuelo en el rancho empezaron a llegar. A probar. A regresar. Y trajeron a más gente. Y la gente no dejó de venir.</div>
+      </div>
+    </div>
+
+    <!-- Step 4: Evolution -->
+    <div class="story-step" data-step="4">
+      <div class="step-content">
+        <div class="step-label">La evolución</div>
+        <div class="step-title">La siguiente generación trajo otra visión.</div>
+        <div class="step-text">Cuando operaron al abuelo del ojo, su hija cubrió el negocio. Vio que necesitaba crecer. Metió desayunos. Amplió la carta. Al abuelo le gustó, y le ofreció el negocio.</div>
+        <div class="step-text" style="margin-top:0.75rem;">La preocupación por las vacas locas bajó las ventas del menudo. En vez de cerrar, la familia diversificó. De esa crisis nacieron los desayunos completos que hoy nos definen.</div>
+      </div>
+    </div>
+
+    <!-- Step 5: Today -->
+    <div class="story-step" data-step="5">
+      <div class="step-content center">
+        <div class="step-label">Hoy</div>
+        <div class="step-title">Cuatro generaciones después.</div>
+        <div class="step-text">Dos sucursales. Miles de reseñas. 4.8 estrellas. Y cada mañana, el mismo menudo que despertó a Ameca desde los tiempos del abuelo.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== QUOTE BREAK ====== -->
+<section class="full-quote bg-rojo" data-reveal>
+  <div class="fq-inner">
+    <div class="fq-text" style="color:var(--crema);">"El negocio lo ha sido todo. Nos dio estudio, independencia y seguridad."</div>
+    <div class="fq-line" style="background:rgba(255,255,255,0.2)"></div>
+    <div class="fq-text" style="color:rgba(245,230,208,0.5);font-size:clamp(1.1rem,2.5vw,1.5rem);margin-top:0.5rem;">"Yo era una persona que ni la cocina me gustaba. Nunca imaginé dedicarme a esto."</div>
+  </div>
 </section>
 
-<!-- ===== SCENE 9: NEVER IMAGINED ===== -->
-<section class="scroll-section s-white" data-scene>
-  <div class="scene">
-    <div class="scene-quote" style="color:var(--negro);font-size:clamp(1.5rem,4vw,2.5rem);">
-      "Nunca pensamos que iba a pasar de generaciones a generaciones."
+<section class="full-quote bg-cream" data-reveal>
+  <div class="fq-inner">
+    <div class="fq-text" style="color:var(--negro);font-size:clamp(1.5rem,4vw,2.5rem);">"Nunca pensamos que iba a pasar de generaciones a generaciones."</div>
+    <div class="fq-line" style="background:var(--naranja)"></div>
+    <div class="fq-attr" style="color:var(--gris);">Es una bendición.</div>
+  </div>
+</section>
+
+<!-- ====== MEMORIAL ====== -->
+<section class="memorial">
+  <div class="memorial-inner">
+    <div class="memorial-cross">&#10013;</div>
+    <div class="memorial-label">En Memoria De</div>
+
+    <div class="memorial-grid">
+      <!-- Abuelo Alejandro -->
+      <div class="memorial-card">
+        <div class="mc-photo abuelo">
+          <span style="opacity:0.4">&#x1F468;&#x200D;&#x1F373;</span>
+          <!-- Reemplazar con: <img src="abuelo-alejandro.jpg" alt="Abuelo Alejandro" style="width:100%;height:100%;object-fit:cover;"> -->
+        </div>
+        <div class="mc-name">Alejandro</div>
+        <div class="mc-role">Socio Fundador</div>
+        <div class="mc-desc">El que tuvo la iniciativa. El que vio el local y dijo "aquí va un negocio de menudo". El que le puso Rosy para darle la contraria a Rosa. El que con sus amistades llenó las primeras mesas. Sin él, nada de esto existiría.</div>
+      </div>
+
+      <!-- Bisabuela Cata -->
+      <div class="memorial-card">
+        <div class="mc-photo bisabuela">
+          <span style="opacity:0.4">&#x1F9D1;&#x200D;&#x1F373;</span>
+          <!-- Reemplazar con: <img src="bisabuela-cata.jpg" alt="Bisabuela Cata" style="width:100%;height:100%;object-fit:cover;"> -->
+        </div>
+        <div class="mc-name">Cata</div>
+        <div class="mc-role">Guardiana de la Receta</div>
+        <div class="mc-desc">La que creó la receta que hoy alimenta a miles. Vino a Ameca, se paró en la cocina, y le enseñó a su hija a preparar el menudo que definiría a toda la familia. La receta es su legado.</div>
+      </div>
     </div>
-    <div class="scene-line"></div>
-    <div class="scene-text" style="color:var(--gris);">
-      Dos sucursales. 4.8 estrellas. Miles de reseñas. Y cada mañana, el mismo menudo que despertó a Ameca desde los tiempos del abuelo.
-    </div>
-    <div class="cta-group" style="margin-top:3rem;">
-      <a href="/#menu" class="btn-cta btn-cta-primary">Ver el Menú</a>
-      <a href="/#ubicaciones" class="btn-cta btn-cta-secondary">Visítanos</a>
+
+    <div class="memorial-quote">
+      "Gracias a ellos, lo que empezó como un plato de menudo en un local de Ameca hoy es una tradición de cuatro generaciones."
     </div>
   </div>
 </section>
 
-<!-- ===== FOOTER ===== -->
-<footer style="background:var(--negro);padding:3rem 2rem;text-align:center;">
-  <div style="font-family:'Dancing Script',cursive;font-size:2rem;color:var(--blanco);">Rosy</div>
-  <div style="font-size:0.75rem;color:rgba(255,255,255,0.25);margin-top:0.75rem;">
-    Menudería y Desayunos &middot; Ameca &middot; Zapopan &middot; Jalisco
+<!-- ====== CTA ====== -->
+<section class="final-cta">
+  <div class="fc-title">Ven a probar la receta.</div>
+  <div class="fc-sub">Cuatro generaciones de sazón te esperan cada mañana en Ameca y Zapopan.</div>
+  <div class="cta-group">
+    <a href="/#menu" class="btn-cta btn-primary">Ver el Menú</a>
+    <a href="/#ubicaciones" class="btn-cta btn-secondary">Visítanos</a>
   </div>
-  <div style="font-size:0.8rem;color:var(--naranja);margin-top:1.5rem;letter-spacing:0.1em;">menuderiarosy.com</div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="f-logo">Rosy</div>
+  <div class="f-text">Menudería y Desayunos &middot; Ameca &middot; Zapopan &middot; Jalisco</div>
+  <div class="f-domain">menuderiarosy.com</div>
 </footer>
 
 <script>
-// ===== Scroll animations =====
-const scenes = document.querySelectorAll('[data-scene]');
-const progressBar = document.getElementById('progressBar');
-const nav = document.getElementById('nav');
+// ====== STICKY SCROLLYTELLING ENGINE ======
+const steps = document.querySelectorAll('.story-step');
+const visuals = document.querySelectorAll('.visual-layer');
+const reveals = document.querySelectorAll('[data-reveal]');
+const progress = document.getElementById('progress');
 
-const observer = new IntersectionObserver((entries) => {
+// Step observer — controls text card visibility + visual layer
+const stepObserver = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
-    const scene = entry.target.querySelector('.scene');
+    const content = entry.target.querySelector('.step-content');
+    const stepIdx = parseInt(entry.target.dataset.step);
+
     if (entry.isIntersecting) {
-      entry.target.classList.add('in-view');
-      if (scene) scene.classList.add('visible');
+      // Show text card
+      if (content) content.classList.add('visible');
+      // Switch visual layer
+      visuals.forEach(v => v.classList.remove('active'));
+      const targetVisual = document.querySelector(`[data-visual="${stepIdx}"]`);
+      if (targetVisual) targetVisual.classList.add('active');
+    } else {
+      if (content) content.classList.remove('visible');
     }
   });
 }, {
-  threshold: 0.25,
-  rootMargin: '0px 0px -10% 0px'
+  threshold: 0.4,
+  rootMargin: '-10% 0px -10% 0px'
 });
 
-scenes.forEach(s => observer.observe(s));
+steps.forEach(s => stepObserver.observe(s));
+
+// Reveal observer — for full-width quotes and memorial
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    const inner = entry.target.querySelector('.fq-inner') || entry.target.querySelector('.memorial-inner');
+    if (entry.isIntersecting && inner) {
+      inner.classList.add('visible');
+    }
+  });
+}, { threshold: 0.3 });
+
+reveals.forEach(r => revealObserver.observe(r));
+
+// Memorial cards fade in
+const memObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.2 });
+
+document.querySelectorAll('.memorial-card').forEach(card => {
+  card.style.opacity = '0';
+  card.style.transform = 'translateY(30px)';
+  card.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+  memObserver.observe(card);
+});
 
 // Progress bar
 window.addEventListener('scroll', () => {
   const h = document.documentElement;
   const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
-  progressBar.style.width = pct + '%';
-
-  // Nav background
-  nav.classList.toggle('scrolled', window.scrollY > 50);
+  progress.style.width = pct + '%';
 }, { passive: true });
 </script>
 
