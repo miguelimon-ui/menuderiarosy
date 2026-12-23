@@ -1118,8 +1118,9 @@
             </div>
             <div class="ubicacion-detail">
               <span class="ubicacion-detail-icon">&#9201;</span>
-              <span>Mar-Sab 6:00am-12:30pm<br>Dom 5:30am-2:30pm</span>
+              <span id="horario-ameca">Lun-Dom 6:00am-12:30pm</span>
             </div>
+            <div class="ubicacion-detail" id="aviso-ameca" style="display:none;color:#c0392b;font-weight:600"><span class="ubicacion-detail-icon">&#128197;</span><span></span></div>
             <div class="ubicacion-rating">&#9733; 4.6 &middot; #2 de 368 restaurantes</div>
           </div>
         </div>
@@ -1142,8 +1143,9 @@
             </div>
             <div class="ubicacion-detail">
               <span class="ubicacion-detail-icon">&#9201;</span>
-              <span>Mar-Vie 7:30am-2:00pm<br>Sab-Dom 7:30am-1:00pm</span>
+              <span id="horario-zapopan">Mar-Vie 7:30am-2:00pm<br>S&aacute;b-Dom 7:30am-1:00pm</span>
             </div>
+            <div class="ubicacion-detail" id="aviso-zapopan" style="display:none;color:#c0392b;font-weight:600"><span class="ubicacion-detail-icon">&#128197;</span><span></span></div>
             <div class="ubicacion-rating">&#9733; 4.8 Uber Eats &middot; 3,000+ reseñas</div>
           </div>
         </div>
@@ -1167,7 +1169,6 @@
       <div class="footer-social">
         <a href="https://facebook.com/menuderiarosy" target="_blank" rel="noopener" aria-label="Facebook Ameca">f</a>
         <a href="https://facebook.com/menuderiarosyzapopan" target="_blank" rel="noopener" aria-label="Facebook Zapopan">f</a>
-        <a href="https://instagram.com/menuderiarosycocula" target="_blank" rel="noopener" aria-label="Instagram">ig</a>
       </div>
       <div class="footer-copy">
         &copy; 2026 Menuderia Rosy. Todos los derechos reservados.
@@ -1216,6 +1217,36 @@
         }
       });
     });
+  </script>
+  <!-- Horarios + días festivos en vivo desde el admin (tabla sucursales / feriados) -->
+  <script>
+  (function(){
+    var SB='https://evyhrtmquwwjoxtltbuk.supabase.co', PUB='sb_publishable_yqWfac5R3uQuq0bOJNia8g_bWvQWpv-';
+    var DIAS=[['lun','Lun'],['mar','Mar'],['mie','Mié'],['jue','Jue'],['vie','Vie'],['sab','Sáb'],['dom','Dom']];
+    function t12(t){ if(!t) return ''; var p=t.split(':'),H=+p[0],M=+p[1],ap=H<12?'am':'pm',h=H%12||12; return h+':'+('0'+M).slice(-2)+ap; }
+    function resumen(hor){
+      if(!hor) return '';
+      var segs=[],cur=null;
+      DIAS.forEach(function(dd){ var k=dd[0],lbl=dd[1],d=hor[k],key=d?(d.abre+'-'+d.cierra):'x';
+        if(cur&&cur.key===key) cur.dias.push(lbl); else { cur={key:key,dias:[lbl],d:d}; segs.push(cur);} });
+      return segs.map(function(s){ var r=s.dias.length>1?s.dias[0]+'-'+s.dias[s.dias.length-1]:s.dias[0];
+        return s.d?(r+' '+t12(s.d.abre)+'-'+t12(s.d.cierra)):(r+' cerrado'); }).join('<br>');
+    }
+    var hoy=new Date().toLocaleDateString('en-CA',{timeZone:'America/Mexico_City'});
+    Promise.all([
+      fetch(SB+'/rest/v1/sucursales?select=id,horarios&order=id',{headers:{apikey:PUB}}).then(function(r){return r.json();}),
+      fetch(SB+'/rest/v1/feriados?select=fecha,sucursal_id,cerrado,abre,cierra,nota&fecha=eq.'+hoy,{headers:{apikey:PUB}}).then(function(r){return r.json();}).catch(function(){return [];})
+    ]).then(function(res){
+      var sucs=res[0]||[], fer=res[1]||[];
+      sucs.forEach(function(s){
+        var el=document.getElementById('horario-'+s.id); if(el){ var txt=resumen(s.horarios); if(txt) el.innerHTML=txt; }
+        var f=fer.filter(function(x){return x.sucursal_id===null||x.sucursal_id===s.id;})[0];
+        var av=document.getElementById('aviso-'+s.id);
+        if(f&&av){ av.style.display=''; av.querySelector('span:last-child').textContent =
+          f.cerrado ? ('Hoy cerrado'+(f.nota?' — '+f.nota:'')) : ('Hoy horario especial: '+t12(f.abre)+'-'+t12(f.cierra)+(f.nota?' ('+f.nota+')':'')); }
+      });
+    }).catch(function(){});
+  })();
   </script>
 </body>
 </html>
