@@ -209,6 +209,10 @@ html:not(.vivo) .lema{background:rgba(26,26,26,.68);padding-top:60px}
   background:linear-gradient(90deg,var(--caldo) var(--q),rgba(245,230,208,.22) var(--q));-webkit-background-clip:text;background-clip:text;color:transparent}
 .nota h3{font-size:clamp(1.8rem,7vw,3rem)}
 .nota p{margin-top:10px;font-size:18px}
+.nota{position:relative}
+.nota .boton{margin-top:30px}
+.nota .boton::after{content:"";position:absolute;inset:0} /* toda la escena abre la tienda */
+.nota small{display:block;margin-top:14px;font-size:16px}
 .vivo .notas{height:calc(var(--alto)*3.4)}
 .vivo .notas .escenario{position:sticky;top:0;height:var(--alto);overflow:hidden}
 .vivo .nota{position:absolute;inset:0 0 auto;height:var(--visible);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:var(--o,0)}
@@ -346,7 +350,7 @@ footer small{font-size:14px;opacity:.7}
     <article class="escena">
       <div class="foto t2"><div class="lienzo"><img src="/fotos/historia-2.webp" alt="Taza de barro pintada con el nombre Rosy" style="object-position:40% 50%" decoding="async" loading="lazy"></div></div>
       <div class="cuento"><small>El nombre</small><h3>Le puso “Rosy”.</h3>
-        <p>Su esposa se llamaba Rosa. Él, con su particular sentido del humor, llamó al negocio “Rosy”. Solo para darle la contraria.</p></div>
+        <p>Su esposa se llama Rosa. Él, con su particular sentido del humor, llamó al negocio “Rosy”. Solo para darle la contraria.</p></div>
     </article>
     <article class="escena">
       <div class="foto t4"><div class="lienzo"><img src="/fotos/historia-3.webp" alt="Sirviendo el caldo del menudo en un tazón" style="object-position:45% 50%" decoding="async" loading="lazy"></div></div>
@@ -364,7 +368,7 @@ footer small{font-size:14px;opacity:.7}
         <p>Metió desayunos. Amplió la carta. De una crisis nacieron los desayunos completos que hoy nos definen.</p></div>
     </article>
     <article class="escena">
-      <div class="foto t2"><div class="lienzo"><img src="/fotos/historia-6.webp" alt="Menudo, café de puchero y limones en la mesa" style="object-position:62% 50%" decoding="async" loading="lazy"></div></div>
+      <div class="foto t2"><div class="lienzo"><img src="/fotos/historia-6.webp" alt="Menudo, café de olla y limones en la mesa" style="object-position:62% 50%" decoding="async" loading="lazy"></div></div>
       <div class="cuento"><small>Hoy</small><h3>Cuatro generaciones después.</h3>
         <p>La matriz en Ameca opera desde 1990 y Zapopan desde 2016. La receta sigue en la mesa.</p></div>
     </article>
@@ -417,7 +421,7 @@ footer small{font-size:14px;opacity:.7}
     <li><div class="foto"><div class="lienzo"><img src="/fotos/hotcakes.webp" alt="Hot cakes con manzana" style="object-position:50% 50%" decoding="async" loading="lazy"></div></div>
       <div class="txt"><h3>Hot cakes</h3><p>Con miel, mermelada, cajeta, lechera o chocolate.</p></div></li>
     <li><div class="foto t3"><div class="lienzo"><img src="/fotos/cafe.webp" alt="Café en taza de Rosy" style="object-position:50% 50%" decoding="async" loading="lazy"></div></div>
-      <div class="txt"><h3>Café de puchero</h3><p>Con refill incluido.</p></div></li>
+      <div class="txt"><h3>Café de olla</h3><p>Con refill incluido.</p></div></li>
   </ul>
   <div class="tambien ancho">
     <h3>También hay</h3>
@@ -428,7 +432,7 @@ footer small{font-size:14px;opacity:.7}
 <!-- ============ CALIFICACIONES ============ -->
 <section class="notas" id="notas" data-tono="comal" aria-label="Calificaciones">
   <div class="escenario">
-    <article class="nota"><b>4.7</b><div><span class="estrellas" style="--q:94%" aria-hidden="true">★★★★★</span><h3>Uber Eats, Zapopan</h3><p class="suave">Más de 3,000 reseñas</p></div></article>
+    <article class="nota"><b>4.7</b><div><span class="estrellas" style="--q:94%" aria-hidden="true">★★★★★</span><h3>Uber Eats, Zapopan</h3><p class="suave">Más de 3,000 reseñas</p></div><a class="boton claro" href="https://www.ubereats.com/mx/store/menuderia-y-desayunos-rosy/FKD6o5YWRiWFZjEamBRXSw" target="_blank" rel="noopener">Pedir en Uber Eats</a><small>Solo en la sucursal Zapopan</small></article>
     <article class="nota"><b>4.5</b><div><span class="estrellas" style="--q:90%" aria-hidden="true">★★★★★</span><h3>Google, Ameca</h3><p class="suave">Más de 700 reseñas</p></div></article>
     <article class="nota"><b>4.5</b><div><span class="estrellas" style="--q:90%" aria-hidden="true">★★★★★</span><h3>Google, Zapopan</h3><p class="suave">Más de 470 reseñas</p></div></article>
   </div>
