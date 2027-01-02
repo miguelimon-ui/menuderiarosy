@@ -65,16 +65,9 @@ body{font-family:'Inter',sans-serif;color:var(--negro);background:var(--negro);o
 }
 .visual-layer.active{opacity:1}
 
-/* Visual placeholders */
-.visual-placeholder{
-  width:100%;max-width:500px;aspect-ratio:4/3;
-  border-radius:20px;display:flex;align-items:center;justify-content:center;
-  flex-direction:column;gap:0.75rem;padding:2rem;text-align:center;
-  position:relative;overflow:hidden;
-}
-.vp-icon{font-size:4rem;opacity:0.5}
-.vp-label{font-size:0.7rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.6)}
-.vp-note{font-size:0.65rem;font-weight:300;color:rgba(255,255,255,0.3);max-width:280px}
+/* Story photos */
+.visual-foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.visual-layer::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(26,26,26,.55),rgba(26,26,26,.15) 30%,rgba(26,26,26,.15) 70%,rgba(26,26,26,.55))}
 
 /* Text steps */
 .story-steps{position:relative;z-index:2;pointer-events:none}
@@ -175,7 +168,6 @@ body{font-family:'Inter',sans-serif;color:var(--negro);background:var(--negro);o
   .step-content{max-width:100%;margin:0 1rem!important;padding:2rem}
   .step-content.right{margin:0 1rem!important}
   .memorial-grid{grid-template-columns:1fr;gap:2rem}
-  .visual-placeholder{max-width:90%;aspect-ratio:1}
 }
 </style>
 </head>
@@ -203,46 +195,22 @@ body{font-family:'Inter',sans-serif;color:var(--negro);background:var(--negro);o
   <div class="story-visual">
     <!-- Visual layers — change based on scroll position -->
     <div class="visual-layer active" data-visual="0" style="background:linear-gradient(180deg,#1A1A1A,#2a1a10);">
-      <div class="visual-placeholder" style="background:linear-gradient(135deg,rgba(139,37,0,0.3),rgba(26,26,26,0.8));border:1px solid rgba(200,164,86,0.1);">
-        <div class="vp-icon">&#x1F3D8;&#xFE0F;</div>
-        <div class="vp-label">Imagen: El local original en Ameca</div>
-        <div class="vp-note">Foto del local o ilustración AI del pueblo de Ameca, Jalisco en los años 80-90</div>
-      </div>
+      <img class="visual-foto" src="/fotos/historia-1.webp" alt="Tazón de menudo de Rosy con la cuchara servida" style="object-position:50% 45%" decoding="async">
     </div>
     <div class="visual-layer" data-visual="1" style="background:linear-gradient(180deg,#3a1a08,#1a0a02);">
-      <div class="visual-placeholder" style="background:linear-gradient(135deg,rgba(212,117,46,0.25),rgba(139,37,0,0.3));border:1px solid rgba(200,164,86,0.15);">
-        <div class="vp-icon">&#x1F468;&#x200D;&#x1F373;</div>
-        <div class="vp-label">Imagen: El Abuelo Alejandro</div>
-        <div class="vp-note">Retrato del abuelo o ilustración estilizada. El socio fundador que le dio nombre al negocio</div>
-      </div>
+      <img class="visual-foto" src="/fotos/historia-2.webp" alt="Taza de barro pintada con el nombre Rosy" style="object-position:40% 50%" decoding="async" loading="lazy">
     </div>
     <div class="visual-layer" data-visual="2" style="background:linear-gradient(180deg,#2a1a10,#1A1A1A);">
-      <div class="visual-placeholder" style="background:linear-gradient(135deg,rgba(200,164,86,0.2),rgba(245,230,208,0.1));border:1px solid rgba(200,164,86,0.12);">
-        <div class="vp-icon">&#x1F9D1;&#x200D;&#x1F373;</div>
-        <div class="vp-label">Imagen: La Bisabuela Cata</div>
-        <div class="vp-note">Retrato de la bisabuela o ilustración. La guardiana de la receta original</div>
-      </div>
+      <img class="visual-foto" src="/fotos/historia-3.webp" alt="Sirviendo el caldo del menudo en un tazón" style="object-position:45% 50%" decoding="async" loading="lazy">
     </div>
     <div class="visual-layer" data-visual="3" style="background:linear-gradient(180deg,#1A1A1A,#0f0f0f);">
-      <div class="visual-placeholder" style="background:linear-gradient(135deg,rgba(139,37,0,0.4),rgba(212,117,46,0.2));border:1px solid rgba(200,164,86,0.1);">
-        <div class="vp-icon">&#x1F372;</div>
-        <div class="vp-label">Imagen: El menudo servido</div>
-        <div class="vp-note">Foto cenital del plato de menudo. La estrella del negocio</div>
-      </div>
+      <img class="visual-foto" src="/fotos/historia-4.webp" alt="Tazones de Rosy en la barra" style="object-position:48% 50%" decoding="async" loading="lazy">
     </div>
     <div class="visual-layer" data-visual="4" style="background:linear-gradient(180deg,#1a0a02,#1A1A1A);">
-      <div class="visual-placeholder" style="background:linear-gradient(135deg,rgba(45,80,22,0.2),rgba(212,117,46,0.15));border:1px solid rgba(200,164,86,0.1);">
-        <div class="vp-icon">&#x1F373;</div>
-        <div class="vp-label">Imagen: La cocina / los desayunos</div>
-        <div class="vp-note">Foto de la cocina preparando desayunos, chilaquiles, café de olla</div>
-      </div>
+      <img class="visual-foto" src="/fotos/historia-5.webp" alt="Un huevo estrellado en la plancha" style="object-position:45% 50%" decoding="async" loading="lazy">
     </div>
     <div class="visual-layer" data-visual="5" style="background:linear-gradient(180deg,#1A1A1A,#0a0a0a);">
-      <div class="visual-placeholder" style="background:linear-gradient(135deg,rgba(200,164,86,0.15),rgba(139,37,0,0.1));border:1px solid rgba(200,164,86,0.08);">
-        <div class="vp-icon">&#x1F46A;</div>
-        <div class="vp-label">Imagen: La familia / el negocio hoy</div>
-        <div class="vp-note">Foto del restaurante actual, la familia, o las dos sucursales</div>
-      </div>
+      <img class="visual-foto" src="/fotos/historia-6.webp" alt="Menudo, café de olla y limones en la mesa" style="object-position:62% 50%" decoding="async" loading="lazy">
     </div>
   </div>
 
@@ -299,7 +267,7 @@ body{font-family:'Inter',sans-serif;color:var(--negro);background:var(--negro);o
       <div class="step-content center">
         <div class="step-label">Hoy</div>
         <div class="step-title">Cuatro generaciones después.</div>
-        <div class="step-text">Dos sucursales. Miles de reseñas. 4.8 estrellas. Y cada mañana, el mismo menudo que despertó a Ameca desde los tiempos del abuelo.</div>
+        <div class="step-text">Dos sucursales. Miles de reseñas. 4.7 estrellas en Uber Eats. Y cada mañana, el mismo menudo que despertó a Ameca desde los tiempos del abuelo.</div>
       </div>
     </div>
   </div>
